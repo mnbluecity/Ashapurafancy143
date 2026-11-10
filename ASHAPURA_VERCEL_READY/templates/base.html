@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- ====================================================================
+         ASHAPURA JEWELS - MASTER BASE TEMPLATE (base.html)
+         Every customer-facing page extends this template.
+         Edit global header, menus, styles, scripts, and footer here.
+         ==================================================================== -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <meta name="theme-color" content="{{ site.theme_primary or site.accent or '#8a7348' }}" />
+    <title>{% block title %}{{ site.storeName or "Ashapura Jewels" }}{% endblock %}</title>
+
+    <!-- Google Web Fonts: Cormorant Garamond (Serif) & Outfit (Sans-Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+    <!-- Separated CSS Files -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}" />
+
+    <!-- Embedded Guaranteed Offline & Deployment CSS (Self-Contained) -->
+    <style>
+      {% include 'style.css' %}
+      {% include 'responsive.css' %}
+    </style>
+
+    <!-- Dynamic Theme Color Variables (Managed via Admin Panel) -->
+    <style>
+      :root {
+        --ivory: {{ site.theme_bg or '#f7f6f3' }};
+        --paper: #ffffff;
+        --ink: {{ site.theme_text or '#1c1c1c' }};
+        --gold: {{ site.theme_primary or site.accent or '#8a7348' }};
+        --gold-deep: {{ site.theme_secondary or '#6e5b38' }};
+        --header-bg: {{ site.theme_header_bg or '#f7f6f3' }};
+        --footer-bg: {{ site.theme_footer_bg or '#f7f6f3' }};
+        --btn-bg: {{ site.theme_btn_bg or '#1c1c1c' }};
+        --btn-text: {{ site.theme_btn_text or '#ffffff' }};
+      }
+      body {
+        background-color: var(--ivory);
+        color: var(--ink);
+      }
+      .header {
+        background: var(--header-bg);
+      }
+      .footer {
+        background: var(--footer-bg);
+      }
+      .btn, .btn.gold {
+        background: var(--btn-bg) !important;
+        color: var(--btn-text) !important;
+        border-color: var(--btn-bg) !important;
+      }
+      .btn.ghost {
+        background: transparent !important;
+        color: var(--ink) !important;
+        border-color: var(--line) !important;
+      }
+      .btn.ghost:hover {
+        border-color: var(--ink) !important;
+      }
+      .site-header-logo {
+        max-height: 48px;
+        width: auto;
+        object-fit: contain;
+        display: block;
+      }
+    </style>
+  </head>
+  <body
+    data-free-shipping="{{ site.freeShippingThreshold or 499 }}"
+    data-shipping-charge="{{ site.defaultShippingCharge or 49 }}"
+    data-booking-enabled="{{ '1' if site.bookingEnabled else '0' }}"
+    data-booking-type="{{ site.bookingType or 'percentage' }}"
+    data-booking-value="{{ site.bookingValue or 10 }}"
+  >
+    <!-- ==================================================================
+         1. TOP PROMOTIONAL SHIPPING BANNER (Feature 2)
+         Controlled via Admin Panel: Free Shipping on Orders above ₹499
+         ================================================================== -->
+    {% if site.freeShippingPromoEnabled %}
+    <div class="promo-shipping-bar">
+      <span class="promo-shipping-icon">🚚</span>
+      <strong>{{ site.freeShippingPromoText or "FREE SHIPPING ON ORDERS ABOVE ₹499" }}</strong>
+    </div>
+    {% elif site.announcement %}
+    <div class="announce">
+      {{ site.announcement }}
+    </div>
+    {% endif %}
+
+    <!-- ==================================================================
+         2. MAIN SITE HEADER (Feature 1: Website Logo Support)
+         Contains Logo, Desktop Navigation Bar, and Header Action Buttons.
+         ================================================================== -->
+    <header class="header">
+      <!-- Store Brand & Logo -->
+      <a class="logo" href="{{ url_for('home') }}">
+        {% if site.logo %}
+          <img src="{{ site.logo }}" alt="{{ site.storeName or 'Ashapura Jewels' }}" class="site-header-logo" />
+        {% else %}
+          {{ site.storeName or "Ashapura Jewels" }}
+          <span>Atelier &middot; Fine Jewellery</span>
+        {% endif %}
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="nav desktop-only-nav">
+        <a href="{{ url_for('home') }}#collections">Collections</a>
+        <a href="{{ url_for('shop') }}">Shop</a>
+        <a href="{{ url_for('about') }}">The House</a>
+        <a href="{{ url_for('contact') }}">Visit</a>
+        <a href="{{ url_for('my_orders_page') }}" class="nav-my-orders">My Orders</a>
+      </nav>
+
+      <!-- Right Header Actions (Admin Link, My Orders, Bag, Mobile Menu Toggle) -->
+      <div class="header-actions">
+        <!-- Direct Link to Customer Orders (Feature 6) -->
+        <a href="{{ url_for('my_orders_page') }}" class="desktop-only-nav header-link-orders" title="Track &amp; View Your Orders">
+          📋 My Orders
+        </a>
+
+        <!-- Direct Link to Admin Panel -->
+        <a href="{{ url_for('admin_home') }}" class="admin-pill-link" title="Open Admin Panel (Atelier Desk)">
+          <span class="admin-lock-icon">🔒</span> Admin
+        </a>
+
+        <!-- Shopping Bag Link with Counter -->
+        <a class="bag" href="{{ url_for('cart_page') }}" aria-label="Shopping Bag">
+          Bag<b id="bag-count" hidden>0</b>
+        </a>
+
+        <!-- Mobile Hamburger Button -->
+        <button class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Open Mobile Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================================================================
+         3. MOBILE NAVIGATION DRAWER (Slide-out menu for mobile phones)
+         ================================================================== -->
+    <div class="mobile-drawer-backdrop" id="drawer-backdrop"></div>
+    <div class="mobile-drawer" id="mobile-drawer">
+      <div class="mobile-drawer-header">
+        <div class="logo">
+          {% if site.logo %}
+            <img src="{{ site.logo }}" alt="{{ site.storeName }}" style="max-height:36px;object-fit:contain;" />
+          {% else %}
+            {{ site.storeName or "Ashapura Jewels" }}
+          {% endif %}
+        </div>
+        <button class="mobile-drawer-close" id="drawer-close" aria-label="Close Mobile Menu">&times;</button>
+      </div>
+
+      <nav class="mobile-drawer-nav">
+        <a href="{{ url_for('home') }}" class="mobile-nav-link">Home</a>
+        <a href="{{ url_for('home') }}#collections" class="mobile-nav-link">Collections</a>
+        <a href="{{ url_for('shop') }}" class="mobile-nav-link">Shop All Pieces</a>
+        <a href="{{ url_for('about') }}" class="mobile-nav-link">The House</a>
+        <a href="{{ url_for('contact') }}" class="mobile-nav-link">Visit Atelier</a>
+        <a href="{{ url_for('my_orders_page') }}" class="mobile-nav-link">📋 My Orders</a>
+        <a href="{{ url_for('cart_page') }}" class="mobile-nav-link">🛍️ Shopping Bag</a>
+
+        <div class="drawer-divider"></div>
+
+        <!-- Direct Admin Access on Mobile -->
+        <a href="{{ url_for('admin_home') }}" class="mobile-nav-link mobile-admin-link">
+          <span>🔒 Admin Panel</span> &rarr;
+        </a>
+      </nav>
+
+      <div class="mobile-drawer-footer">
+        <p>{{ site.tagline or "Fine handcrafted Indian jewellery." }}</p>
+        <p><a href="tel:{{ site.phone }}">{{ site.phone }}</a></p>
+      </div>
+    </div>
+
+    <!-- ==================================================================
+         4. MAIN CONTENT INJECTION BLOCK
+         Individual pages (home.html, shop.html, product.html, etc.) render here.
+         ================================================================== -->
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+
+    <!-- ==================================================================
+         5. STORE FOOTER
+         ================================================================== -->
+    <footer class="footer">
+      <!-- Store Tagline, Brand & Direct Links -->
+      <div>
+        <div class="logo">
+          {% if site.logo %}
+            <img src="{{ site.logo }}" alt="{{ site.storeName }}" style="max-height:42px;margin-bottom:8px;object-fit:contain;" />
+          {% else %}
+            {{ site.storeName or "Ashapura Jewels" }}
+          {% endif %}
+        </div>
+        <p>{{ site.tagline }}</p>
+        <p style="margin-top:14px;">
+          <a href="{{ url_for('my_orders_page') }}" class="admin-footer-link" style="margin-right:12px;">
+            &bull; Track My Orders
+          </a>
+          <a href="{{ url_for('admin_home') }}" class="admin-footer-link">
+            &bull; Atelier Desk Admin Login
+          </a>
+        </p>
+      </div>
+
+      <!-- Atelier Visiting Information -->
+      <div>
+        <h4>Visit</h4>
+        <p>{{ site.address }}</p>
+        <p>{{ site.hours }}</p>
+      </div>
+
+      <!-- Contact Details -->
+      <div>
+        <h4>Contact</h4>
+        <p>
+          <a href="tel:{{ site.phone }}">{{ site.phone }}</a><br />
+          <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+        </p>
+        {% if site.instagram %}
+        <p><a href="{{ site.instagram }}" target="_blank" rel="noreferrer">Instagram</a></p>
+        {% endif %}
+      </div>
+
+      <!-- Quick Category Links -->
+      <div>
+        <h4>Jewellery</h4>
+        <p class="footer-cats">
+          {% for c in site.categories[:8] %}
+          <a href="{{ url_for('shop', cat=c.id) }}">{{ c.name }}</a>
+          {% endfor %}
+        </p>
+      </div>
+
+      <!-- Copyright Note -->
+      <div class="copy">{{ site.footerNote }}</div>
+    </footer>
+
+    <!-- Separated JavaScript Files -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/cart.js') }}"></script>
+  </body>
+</html>

@@ -1,0 +1,1818 @@
+/* ==========================================================================
+   ASHAPURA JEWELS - MAIN STYLESHEET (style.css)
+   ==========================================================================
+   Description: Core styles, layout, typography, components, and forms for
+                both the Customer Storefront and the Atelier Desk Admin Panel.
+   Author: Ashapura Jewels Atelier
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Design Variables & Global Tokens
+   -------------------------------------------------------------------------- */
+:root {
+  --ivory: #f7f6f3;
+  --paper: #ffffff;
+  --ink: #1c1c1c;
+  --muted: #6a6a6a;
+  --line: #e4e1db;
+  --gold: #8a7348;
+  --gold-deep: #6e5b38;
+  --gold-light: #f5eedf;
+  --blush: #eeebe4;
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+
+  /* Admin Theme Colors */
+  --admin-bg: #141414;
+  --admin-card-bg: #1c1c1c;
+  --admin-sidebar-w: 250px;
+}
+
+/* --------------------------------------------------------------------------
+   2. Base Reset & Typography
+   -------------------------------------------------------------------------- */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  min-height: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--ivory);
+  color: var(--ink);
+  font-family: Outfit, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-weight: 300;
+  letter-spacing: 0.01em;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+h1, h2, h3, h4, .serif {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* --------------------------------------------------------------------------
+   3. Announcement Bar
+   -------------------------------------------------------------------------- */
+.announce {
+  background: transparent;
+  color: var(--muted);
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* --------------------------------------------------------------------------
+   4. Customer Store Navigation & Header
+   -------------------------------------------------------------------------- */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px 8vw;
+  border-bottom: 1px solid var(--line);
+  background: rgba(247, 246, 243, 0.96);
+  backdrop-filter: blur(8px);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.logo {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.logo span {
+  display: block;
+  font-family: Outfit, sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.nav {
+  display: flex;
+  gap: 28px;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.nav a:hover,
+.nav a.active {
+  color: var(--gold-deep);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+/* Direct link to admin in header */
+.admin-pill-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(28, 28, 28, 0.05);
+  border: 1px solid rgba(28, 28, 28, 0.15);
+  padding: 6px 12px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.admin-pill-link:hover {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+
+.admin-lock-icon {
+  font-size: 11px;
+}
+
+/* Shopping Bag Icon with Badge */
+.bag {
+  position: relative;
+  padding-right: 6px;
+}
+
+.bag b {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: var(--ink);
+  color: white;
+  min-width: 17px;
+  height: 17px;
+  border-radius: 99px;
+  font-size: 10px;
+  font-weight: 500;
+  display: grid;
+  place-items: center;
+}
+
+/* --------------------------------------------------------------------------
+   5. Hero Banner
+   -------------------------------------------------------------------------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 72vh;
+  border-bottom: 1px solid var(--line);
+}
+
+.hero-copy {
+  padding: 10vh 8vw 10vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.eyebrow {
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-size: 11px;
+  color: var(--muted);
+  margin: 0 0 16px;
+}
+
+.hero h1 {
+  font-size: clamp(36px, 5vw, 64px);
+  line-height: 1.08;
+  margin: 0 0 20px;
+}
+
+.lede {
+  color: var(--muted);
+  font-size: 16px;
+  max-width: 440px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.hero-img {
+  position: relative;
+  min-height: 440px;
+  overflow: hidden;
+  background: var(--blush);
+}
+
+.hero-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+}
+
+/* --------------------------------------------------------------------------
+   6. Buttons & Interactive Controls
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--ink);
+  cursor: pointer;
+  background: var(--ink);
+  color: #fff;
+  padding: 12px 24px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 500;
+  border-radius: 0;
+  transition: all 0.2s ease;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+
+.btn:hover {
+  background: #333;
+}
+
+.btn.gold {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+
+.btn.gold:hover {
+  background: #2a2a2a;
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.btn.ghost:hover {
+  border-color: var(--ink);
+}
+
+.btn-sm {
+  padding: 8px 14px;
+  min-height: 36px;
+  font-size: 10px;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* --------------------------------------------------------------------------
+   7. Sections, Grids & Product Cards
+   -------------------------------------------------------------------------- */
+.section {
+  padding: 80px 8vw;
+}
+
+.section-tight {
+  padding-top: 0;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+  margin-bottom: 40px;
+  max-width: 100%;
+}
+
+.section-head h2 {
+  font-size: 36px;
+  margin: 0;
+}
+
+.section-head p {
+  color: var(--muted);
+  max-width: 420px;
+  margin: 0;
+  line-height: 1.7;
+}
+
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px 16px;
+}
+
+.cat-tile {
+  display: grid;
+  gap: 10px;
+}
+
+.cat-thumb {
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--blush);
+}
+
+.cat-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.cat-tile:hover img {
+  transform: scale(1.04);
+}
+
+.cat-tile span {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 36px 22px;
+}
+
+.card {
+  background: transparent;
+  overflow: hidden;
+}
+
+.card .thumb {
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  background: var(--blush);
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.card:hover img {
+  transform: scale(1.03);
+}
+
+.card .meta {
+  padding: 14px 0 0;
+}
+
+.card h3 {
+  margin: 0 0 6px;
+  font-size: 22px;
+}
+
+.price {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.compare {
+  color: #b3ada4;
+  text-decoration: line-through;
+  margin-left: 8px;
+  font-size: 13px;
+}
+
+.pill {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 6px;
+  border: 0;
+  padding: 0;
+}
+
+/* Split sections & Statistics */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.split img {
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+  background: var(--blush);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 36px;
+}
+
+.stat {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+
+.stat b {
+  display: block;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 28px;
+  font-weight: 400;
+}
+
+.stat span {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+   8. Store Footer
+   -------------------------------------------------------------------------- */
+.footer {
+  border-top: 1px solid var(--line);
+  padding: 56px 8vw 28px;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr 1fr;
+  gap: 32px;
+}
+
+.footer h4 {
+  font-family: Outfit, sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 500;
+  margin: 0 0 12px;
+}
+
+.footer a,
+.footer p {
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.footer-cats {
+  display: grid;
+}
+
+.admin-footer-link {
+  color: var(--gold-deep) !important;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+}
+
+.copy {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+  padding-top: 16px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* --------------------------------------------------------------------------
+   9. Product Detail & Catalogue Pages
+   -------------------------------------------------------------------------- */
+.page {
+  padding: 56px 8vw 96px;
+}
+
+.page h1 {
+  font-size: 44px;
+  margin: 0 0 12px;
+}
+
+.filters {
+  display: flex;
+  gap: 6px 4px;
+  flex-wrap: wrap;
+  margin: 24px 0 36px;
+}
+
+.chip {
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  padding: 8px 10px;
+  cursor: pointer;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.chip.on {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+  font-weight: 500;
+}
+
+.product {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+}
+
+.product img {
+  width: 100%;
+  height: 600px;
+  object-fit: cover;
+  background: var(--blush);
+}
+
+.product h1 {
+  font-size: 40px;
+  margin: 8px 0 16px;
+}
+
+.muted {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.qty {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.qty button {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+}
+
+/* --------------------------------------------------------------------------
+   10. Cart & Checkout Pages
+   -------------------------------------------------------------------------- */
+.cart-row {
+  display: grid;
+  grid-template-columns: 90px 1fr auto auto;
+  gap: 16px;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.cart-row img {
+  width: 90px;
+  height: 110px;
+  object-fit: cover;
+}
+
+.form {
+  display: grid;
+  gap: 16px;
+  max-width: 640px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+input, textarea, select {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  padding: 12px 0;
+  color: var(--ink);
+  font-size: 15px;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-bottom-color: var(--ink);
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.error {
+  color: #9a3b2f;
+  font-size: 14px;
+}
+
+.flash {
+  background: #fff;
+  border-left: 4px solid var(--gold);
+  color: var(--ink);
+  padding: 14px 18px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+/* --------------------------------------------------------------------------
+   11. Admin Panel Components
+   -------------------------------------------------------------------------- */
+.admin-shell {
+  display: grid;
+  grid-template-columns: var(--admin-sidebar-w) 1fr;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #f7f6f3;
+}
+
+.admin-sidebar {
+  background: var(--admin-bg);
+  color: #f3f3f3;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #242424;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  z-index: 60;
+  transition: transform 0.25s ease;
+}
+
+.admin-sidebar-header {
+  padding: 24px 20px 18px;
+  border-bottom: 1px solid #222;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.admin-sidebar-brand {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 22px;
+  color: #fff;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.admin-sidebar-brand span {
+  display: block;
+  font-family: Outfit, sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  color: var(--gold);
+  margin-top: 2px;
+}
+
+.admin-sidebar-close {
+  display: none;
+  background: transparent;
+  border: none;
+  color: #aaa;
+  font-size: 22px;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.admin-nav {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 12px;
+  gap: 4px;
+  flex: 1;
+}
+
+.admin-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  color: #aaa;
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 4px;
+  transition: all 0.18s;
+}
+
+.admin-nav-item:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.admin-nav-item.active {
+  color: #fff;
+  background: rgba(212, 181, 122, 0.18);
+  border-left: 3px solid var(--gold);
+  font-weight: 500;
+}
+
+.admin-nav-icon {
+  font-size: 15px;
+  width: 18px;
+  text-align: center;
+}
+
+.admin-sidebar-footer {
+  padding: 16px 12px;
+  border-top: 1px solid #222;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.store-link-btn {
+  background: rgba(212, 181, 122, 0.12);
+  color: var(--gold) !important;
+  border: 1px solid rgba(212, 181, 122, 0.28);
+}
+
+.store-link-btn:hover {
+  background: rgba(212, 181, 122, 0.22);
+}
+
+.admin-main {
+  padding: 32px 40px 60px;
+  max-width: 1400px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.admin-flash-box {
+  margin-bottom: 24px;
+}
+
+.admin-flash {
+  background: #fff;
+  border-left: 4px solid var(--gold);
+  padding: 14px 18px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.admin-flash-close {
+  background: transparent;
+  border: none;
+  font-size: 18px;
+  color: #888;
+  cursor: pointer;
+}
+
+.admin-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+.admin-title {
+  font-size: clamp(28px, 4vw, 40px);
+  margin: 0;
+  line-height: 1.1;
+}
+
+.admin-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* KPI Overview Cards */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 32px;
+}
+
+.kpi-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 22px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  display: flex;
+  flex-direction: column;
+  border-radius: 4px;
+}
+
+.kpi-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.kpi-label {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.kpi-icon {
+  font-size: 16px;
+}
+
+.kpi-val {
+  font-size: 32px;
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1;
+  margin: 4px 0 8px;
+}
+
+.kpi-sub {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.kpi-alert {
+  border-left: 4px solid var(--gold);
+  background: #fffcf7;
+}
+
+/* Admin Section Box & Tables */
+.admin-section-box {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  overflow: hidden;
+  margin-bottom: 32px;
+}
+
+.admin-box-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.admin-table th {
+  background: #faf9f6;
+  padding: 14px 18px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.admin-table td {
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+.admin-table tr:hover {
+  background: #fafaf8;
+}
+
+.order-ref-link {
+  color: var(--ink);
+  font-family: monospace;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+}
+
+.customer-name {
+  font-size: 14px;
+  margin-bottom: 2px;
+}
+
+.small-phone {
+  font-size: 12px;
+}
+
+.small-date {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.small-items {
+  font-size: 11px;
+}
+
+.order-amount {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.btn-table {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: #faf8f5;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  color: var(--ink);
+}
+
+.btn-table:hover {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+
+.btn-table-delete {
+  background: #fff1f0;
+  border: 1px solid #ffdcd9;
+  color: #cf1322;
+  padding: 6px 12px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.btn-table-delete:hover {
+  background: #cf1322;
+  color: #fff;
+}
+
+.table-action-btns {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Badges */
+.badge {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.badge.pending { background: #fff7e6; color: #d46b08; border: 1px solid #ffd591; }
+.badge.confirmed { background: #e6f7ff; color: #096dd9; border: 1px solid #91d5ff; }
+.badge.shipped { background: #f9f0ff; color: #531dab; border: 1px solid #d3adf7; }
+.badge.delivered { background: #f6ffed; color: #389e0d; border: 1px solid #b7eb8f; }
+.badge.cancelled { background: #fff1f0; color: #cf1322; border: 1px solid #ffa39e; }
+
+/* Orders Toolbar */
+.orders-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.status-filters {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.status-filter {
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 8px 14px;
+  border-radius: 4px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  color: var(--muted);
+  transition: all 0.18s;
+}
+
+.status-filter.active,
+.status-filter:hover {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+
+.search-box input {
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 10px 14px;
+  border-radius: 4px;
+  font-size: 13px;
+  min-width: 240px;
+  width: 100%;
+}
+
+.item-pill {
+  display: inline-block;
+  background: #f4f3ef;
+  padding: 3px 8px;
+  border-radius: 3px;
+  font-size: 12px;
+  margin: 2px 0;
+}
+
+/* Order Details Page */
+.breadcrumb-bar {
+  margin-bottom: 18px;
+}
+
+.breadcrumb-link {
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.breadcrumb-link:hover { color: var(--ink); }
+
+.order-id-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.order-grid {
+  display: grid;
+  grid-template-columns: 2fr 1.2fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.admin-card-box {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 24px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+}
+
+.card-box-title {
+  margin: 0 0 18px;
+  font-size: 20px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+
+.customer-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.detail-label {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.detail-val {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.phone-link {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.wa-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #25d366;
+  color: #fff;
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 3px;
+  margin-left: 8px;
+  font-weight: 500;
+}
+
+.address-box {
+  background: #faf8f5;
+  padding: 12px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+}
+
+.customer-note-callout {
+  margin-top: 18px;
+  background: #fffbe6;
+  border: 1px solid #ffe58f;
+  padding: 12px 16px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.order-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.order-item-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.item-thumb-box {
+  width: 56px;
+  height: 70px;
+  background: var(--blush);
+  overflow: hidden;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.item-thumb-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.item-no-thumb {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+}
+
+.item-info { flex: 1; }
+.item-name { margin: 0 0 4px; font-size: 16px; }
+.item-sub { font-size: 11px; }
+.item-qty-price { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.item-line-total { font-size: 16px; font-weight: 500; }
+
+.order-total-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 18px;
+  margin-top: 12px;
+  border-top: 2px solid var(--ink);
+}
+
+.total-label { font-size: 16px; text-transform: uppercase; letter-spacing: 0.08em; }
+.total-val { font-size: 24px; font-family: "Cormorant Garamond", serif; font-weight: 600; color: var(--gold-deep); }
+.fulfillment-form { display: flex; flex-direction: column; gap: 16px; }
+
+/* Product Catalogue Cells */
+.product-cell-flex {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.product-thumb-wrap {
+  width: 48px;
+  height: 60px;
+  background: var(--blush);
+  border-radius: 2px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.product-list-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-thumb-placeholder {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+}
+
+.product-title { font-size: 15px; }
+
+/* Forms in Admin (Products & Settings) */
+.form-container-card {
+  max-width: 900px;
+}
+
+.admin-form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.form-section-box {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 24px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+}
+
+.form-section-title {
+  margin: 0 0 18px;
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.form-group:last-child { margin-bottom: 0; }
+
+.form-group label {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.req { color: #cf1322; }
+
+.admin-input, .admin-select, .admin-textarea, .admin-file-input {
+  border: 1px solid var(--line);
+  background: #fff;
+  padding: 12px 14px;
+  border-radius: 3px;
+  color: var(--ink);
+  font-size: 14px;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+}
+
+.admin-input:focus,
+.admin-select:focus,
+.admin-textarea:focus {
+  border-color: var(--gold);
+  outline: none;
+}
+
+.admin-color-picker {
+  width: 50px;
+  height: 40px;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  cursor: pointer;
+  background: #fff;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-row-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+}
+
+.image-uploader-grid {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 20px;
+  align-items: center;
+}
+
+.preview-box {
+  width: 180px;
+  height: 220px;
+  background: var(--blush);
+  border: 1px dashed var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.preview-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.preview-placeholder {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.custom-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.custom-checkbox-label input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+
+.form-actions-bar {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+/* Edit Website Quick Navigation Pills */
+.site-nav-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.site-pill {
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 8px 14px;
+  border-radius: 99px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-transform: uppercase;
+  transition: all 0.2s;
+}
+
+.site-pill:hover {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+
+.security-pill {
+  border-color: rgba(182, 138, 58, 0.4);
+  color: var(--gold-deep);
+  font-weight: 500;
+}
+
+/* Category Manager Rows */
+.categories-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.category-edit-row {
+  display: flex;
+  gap: 12px;
+}
+
+/* Admin Security & Credentials Card */
+.admin-security-card {
+  background: #1c1c1c;
+  color: #f7f6f3;
+  border: 1px solid rgba(212, 181, 122, 0.3);
+  border-radius: 6px;
+  padding: 32px 28px;
+  margin-top: 40px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+.security-card-header {
+  border-bottom: 1px solid #333;
+  padding-bottom: 16px;
+  margin-bottom: 22px;
+}
+
+.security-badge {
+  display: inline-block;
+  background: rgba(212, 181, 122, 0.15);
+  color: #d4b57a;
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.admin-security-card .admin-input {
+  background: #282828;
+  border-color: #444;
+  color: #fff;
+}
+
+.admin-security-card .admin-input:focus {
+  border-color: #d4b57a;
+}
+
+.admin-security-card label {
+  color: #d4b57a;
+}
+
+.pw-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.pw-wrapper input {
+  padding-right: 44px;
+}
+
+.pw-toggle-btn {
+  position: absolute;
+  right: 10px;
+  background: transparent;
+  border: none;
+  color: #888;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 6px;
+}
+
+.pw-toggle-btn:hover { color: #fff; }
+
+.security-hint-box {
+  background: rgba(212, 181, 122, 0.08);
+  border: 1px dashed rgba(212, 181, 122, 0.3);
+  padding: 14px 18px;
+  border-radius: 4px;
+  font-size: 12px;
+  color: #d0d0d0;
+  margin-top: 18px;
+}
+
+/* --------------------------------------------------------------------------
+   12. Admin Login View
+   -------------------------------------------------------------------------- */
+.login-body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #121212;
+  padding: 20px;
+  color: #f7f6f3;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  background: #1c1c1c;
+  border: 1px solid rgba(212, 181, 122, 0.25);
+  border-radius: 4px;
+  padding: 40px 32px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+}
+
+.login-brand {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.login-brand .logo {
+  font-size: 26px;
+  color: #ffffff;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.login-brand .logo span {
+  color: #d4b57a;
+  font-size: 11px;
+  letter-spacing: 0.32em;
+  display: block;
+  margin-top: 4px;
+}
+
+.login-desc {
+  color: #a0a0a0;
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+  margin: 10px 0 0;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.login-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.login-field label {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #d4b57a;
+  font-weight: 500;
+}
+
+.login-field input {
+  background: #242424;
+  border: 1px solid #383838;
+  border-radius: 2px;
+  color: #fff;
+  padding: 12px 14px;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.login-field input:focus {
+  border-color: #d4b57a;
+}
+
+.login-btn {
+  background: #d4b57a;
+  color: #121212;
+  border: 1px solid #d4b57a;
+  padding: 14px;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: all 0.2s;
+  border-radius: 2px;
+}
+
+.login-btn:hover {
+  background: #c3a163;
+  border-color: #c3a163;
+}
+
+.login-hint {
+  background: rgba(212, 181, 122, 0.08);
+  border: 1px dashed rgba(212, 181, 122, 0.25);
+  padding: 12px 14px;
+  border-radius: 2px;
+  font-size: 12px;
+  color: #c8c8c8;
+  margin-top: 18px;
+  line-height: 1.5;
+}
+
+.login-hint b {
+  color: #d4b57a;
+}
+
+.login-footer {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 13px;
+}
+
+.login-footer a {
+  color: #888;
+  text-decoration: none;
+  transition: color 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.login-footer a:hover {
+  color: #d4b57a;
+}
+
+.login-alert {
+  background: rgba(220, 53, 69, 0.15);
+  border: 1px solid rgba(220, 53, 69, 0.4);
+  color: #f87171;
+  padding: 10px 14px;
+  border-radius: 2px;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   13. Promotional Shipping Banner & Logo Placement (Features 1 & 2)
+   -------------------------------------------------------------------------- */
+.promo-shipping-bar {
+  background: var(--ink);
+  color: #fff;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 11px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.promo-shipping-icon {
+  font-size: 14px;
+}
+
+.home-brand-logo-area {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.home-hero-logo {
+  max-height: 64px;
+  width: auto;
+  object-fit: contain;
+}
+
+.site-header-logo {
+  max-height: 48px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.header-link-orders {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color 0.2s;
+}
+
+.header-link-orders:hover {
+  color: var(--ink);
+}
+
+/* --------------------------------------------------------------------------
+   14. Retail vs Wholesale & Payment Selection (Features 8 & 9)
+   -------------------------------------------------------------------------- */
+.order-type-selection-card {
+  transition: all 0.2s ease;
+}
+
+.order-type-card {
+  transition: all 0.2s ease;
+}
+
+.order-type-card:hover {
+  border-color: var(--gold);
+}
+
+.wholesale-info-block {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.payment-card {
+  transition: all 0.2s ease;
+}
+
+.payment-card:hover {
+  border-color: var(--gold);
+}
+
+/* --------------------------------------------------------------------------
+   15. My Orders Page (Feature 6)
+   -------------------------------------------------------------------------- */
+.my-orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+#preview-mockup {
+  transition: all 0.2s ease;
+}

@@ -1,0 +1,259 @@
+{% extends "admin_base.html" %}
+{% block title %}Order {{ order.id }}{% endblock %}
+
+{% block admin %}
+<div class="breadcrumb-bar">
+  <a href="{{ url_for('admin_orders') }}" class="breadcrumb-link">&larr; Back to all orders</a>
+</div>
+
+<div class="admin-page-header">
+  <div>
+    <div class="eyebrow">Checkout Detail &middot; {{ (order.orderType or 'Retail')|capitalize }} Order</div>
+    <div class="order-id-wrap">
+      <h1 class="admin-title" style="margin:0;">{{ order.id }}</h1>
+      <!-- Fulfillment Status Badge -->
+      <span class="badge {{ order.status }}" style="font-size:13px;padding:6px 14px;">{{ order.status|capitalize }}</span>
+      <!-- Payment Status Badge -->
+      {% set pay_stat = order.paymentStatus or 'Pending' %}
+      <span class="badge {% if pay_stat == 'Fully Paid' %}confirmed{% elif pay_stat == 'Partially Paid' %}pending{% else %}cancelled{% endif %}" style="font-size:13px;padding:6px 14px;">
+        💳 {{ pay_stat }}
+      </span>
+    </div>
+    <div class="muted small-date" style="margin-top:6px;">
+      Placed on {{ order.createdAt.replace('T', ' ') if order.createdAt else 'Recently' }}
+    </div>
+  </div>
+  <div class="admin-actions">
+    <button class="btn ghost btn-sm" onclick="window.print()">Print Order 🖨️</button>
+  </div>
+</div>
+
+{% if order.paymentStatus == 'Advance Payment Pending' %}
+<div class="admin-card-box" style="background:#fffbe6;border:1px solid #ffe58f;padding:20px;border-radius:4px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+  <div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <span style="font-size:20px;">🛡️</span>
+      <strong style="font-size:16px;color:#ad6800;">Advance Payment Verification Required</strong>
+    </div>
+    <p class="muted" style="margin:4px 0 0;font-size:13px;color:#874d00;">
+      Customer selected <strong>{{ order.paymentMethod }}</strong> via UPI QR code. Required Advance: <strong>{{ inr(order.advanceRequired or order.bookingAmount or 0) }}</strong> of Total {{ inr(order.total) }}. Verify payment before confirming dispatch.
+    </p>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;">
+    <form method="post" action="{{ url_for('admin_order_verify_payment', oid=order.id) }}">
+      <input type="hidden" name="action" value="verify" />
+      <button type="submit" class="btn gold btn-sm" onclick="return confirm('Verify advance payment of {{ inr(order.advanceRequired or order.bookingAmount or 0) }} received for order {{ order.id }}?');">
+        ✓ Verify &amp; Confirm Advance Payment
+      </button>
+    </form>
+    <form method="post" action="{{ url_for('admin_order_verify_payment', oid=order.id) }}">
+      <input type="hidden" name="action" value="reject" />
+      <button type="submit" class="btn ghost btn-sm" style="color:#cf1322;border-color:#ffa39e;" onclick="return confirm('Reject payment for order {{ order.id }}?');">
+        ✗ Reject Payment
+      </button>
+    </form>
+  </div>
+</div>
+{% endif %}
+
+<div class="order-grid">
+  <!-- Left Column: Customer, Payment & Items -->
+  <div class="order-col-main">
+    <!-- Customer Info Card with WhatsApp Number (Feature 5) -->
+    <div class="admin-card-box">
+      <h3 class="card-box-title">Customer Contact &amp; Shipping Information</h3>
+      <div class="customer-info-grid">
+        <div>
+          <span class="detail-label">Customer Name</span>
+          <div class="detail-val"><strong>{{ order.customer.name }}</strong></div>
+        </div>
+
+        <div>
+          <span class="detail-label">Calling Phone Number</span>
+          <div class="detail-val">
+            <a href="tel:{{ order.customer.phone }}" class="phone-link">📞 {{ order.customer.phone }}</a>
+          </div>
+        </div>
+
+        <!-- Mandatory WhatsApp Number & Quick Direct Messaging (Feature 5) -->
+        <div style="background:#f6ffed;border:1px solid #b7eb8f;padding:12px;border-radius:4px;grid-column: 1 / -1;">
+          <span class="detail-label" style="color:#274916;">Verified WhatsApp Number</span>
+          <div class="detail-val" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:4px;">
+            <strong style="font-size:16px;color:#135200;">💬 {{ order.customer.whatsapp or order.customer.phone }}</strong>
+            {% set clean_wa = (order.customer.whatsapp or order.customer.phone)|replace(' ', '')|replace('-', '')|replace('+', '') %}
+            <a
+              href="https://wa.me/{{ clean_wa }}?text=Hello%20{{ order.customer.name | urlencode }},%20this%20is%20Ashapura%20Jewels%20regarding%20your%20Order%20ID%20{{ order.id }}."
+              target="_blank"
+              class="wa-btn"
+              style="padding:6px 14px;font-size:12px;"
+            >
+              Message on WhatsApp &rarr;
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <span class="detail-label">Email Address</span>
+          <div class="detail-val">
+            {% if order.customer.email %}
+              <a href="mailto:{{ order.customer.email }}">{{ order.customer.email }}</a>
+            {% else %}
+              <span class="muted">Not provided</span>
+            {% endif %}
+          </div>
+        </div>
+
+        <div>
+          <span class="detail-label">Order Type</span>
+          <div class="detail-val">
+            <span class="badge" style="background:#f4f3ef;">{{ (order.orderType or 'Retail')|capitalize }}</span>
+          </div>
+        </div>
+
+        <div style="grid-column: 1 / -1;">
+          <span class="detail-label">Delivery Address</span>
+          <div class="detail-val address-box">
+            {{ order.customer.address }}<br />
+            {{ order.customer.city }}{% if order.customer.state %}, <strong>{{ order.customer.state }}</strong>{% endif %}{% if order.customer.pincode %} - {{ order.customer.pincode }}{% endif %}
+          </div>
+        </div>
+      </div>
+
+      {% if order.notes %}
+      <div class="customer-note-callout">
+        <strong>Customer Note:</strong>
+        <p style="margin:4px 0 0;">{{ order.notes }}</p>
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- Items Ordered Card -->
+    <div class="admin-card-box" style="margin-top:20px;">
+      <h3 class="card-box-title">Order Items ({{ order['items']|length if order.get('items') else 0 }})</h3>
+      <div class="order-items-list">
+        {% for item in (order['items'] if order.get('items') else []) %}
+        <div class="order-item-row">
+          <div class="item-thumb-box">
+            {% if item.image %}
+              <img src="{{ item.image }}" alt="{{ item.name }}" />
+            {% else %}
+              <div class="item-no-thumb">💎</div>
+            {% endif %}
+          </div>
+          <div class="item-info">
+            <h4 class="item-name">{{ item.name }}</h4>
+            <div class="muted item-sub">Piece Ref: {{ item.id }}</div>
+            <div class="item-qty-price">{{ inr(item.price) }} &times; {{ item.qty }}</div>
+          </div>
+          <div class="item-line-total">
+            {{ inr(item.price * item.qty) }}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <!-- Financial Calculation Summary Breakdown (Features 2, 3, 4, 8) -->
+      <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px;font-size:14px;">
+        <div style="display:flex;justify-content:space-between;">
+          <span class="muted">Subtotal (Items)</span>
+          <span>{{ inr(order.subtotal or order.total) }}</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;">
+          <span class="muted">Shipping Charge</span>
+          <span>{% if order.shippingCharge and order.shippingCharge > 0 %}{{ inr(order.shippingCharge) }}{% else %}<strong style="color:#389e0d;">FREE</strong>{% endif %}</span>
+        </div>
+        {% if order.bookingAmount and order.bookingAmount > 0 %}
+        <div style="display:flex;justify-content:space-between;color:var(--gold-deep);border-top:1px dashed var(--line);padding-top:6px;">
+          <span>Advance Booking Amount</span>
+          <span>{{ inr(order.bookingAmount) }}</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;color:#389e0d;">
+          <span>Amount Paid</span>
+          <span>{{ inr(order.paidAmount or 0) }}</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;color:#cf1322;">
+          <span>Remaining Balance Payable</span>
+          <strong>{{ inr(order.remainingAmount or (order.total - (order.paidAmount or 0))) }}</strong>
+        </div>
+        {% endif %}
+      </div>
+
+      <div class="order-total-bar">
+        <span class="total-label">Grand Total</span>
+        <span class="total-val">{{ inr(order.total) }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Column: Fulfillment & Payment Status Update -->
+  <div class="order-col-side">
+    <div class="admin-card-box">
+      <h3 class="card-box-title">Order Fulfillment &amp; Payments</h3>
+      <form method="post" action="{{ url_for('admin_order_update', oid=order.id) }}" class="fulfillment-form">
+        <!-- Fulfillment Status -->
+        <div class="form-group">
+          <label for="order-status">Fulfillment Status</label>
+          <select name="status" id="order-status" class="admin-select">
+            {% for s in ['pending', 'confirmed', 'shipped', 'delivered', 'cancelled'] %}
+              <option value="{{ s }}" {% if order.status == s %}selected{% endif %}>
+                {{ s|capitalize }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <!-- Payment Method Info -->
+        <div class="form-group">
+          <label>Payment Method Used</label>
+          <div style="background:#faf8f5;border:1px solid var(--line);padding:10px 14px;border-radius:4px;font-size:14px;font-weight:500;">
+            {{ order.paymentMethod or 'Cash on Delivery (COD)' }}
+            {% if order.transactionRef %}
+              <div class="muted small-phone" style="margin-top:4px;">Ref/UTR: <code>{{ order.transactionRef }}</code></div>
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- Payment Status (Feature 4 & 8) -->
+        <div class="form-group">
+          <label for="payment-status">Payment Status</label>
+          <select name="paymentStatus" id="payment-status" class="admin-select">
+            {% for ps in ['Advance Payment Pending', 'Pending', 'Partially Paid', 'Fully Paid', 'Payment Failed'] %}
+              <option value="{{ ps }}" {% if (order.paymentStatus or 'Pending') == ps %}selected{% endif %}>
+                {{ ps }}
+              </option>
+            {% endfor %}
+          </select>
+          <small class="muted" style="font-size:11px;">Order is only fully paid when all balance is cleared.</small>
+        </div>
+
+        <!-- Paid Amount Received -->
+        <div class="form-group">
+          <label for="paid-amount">Total Amount Received (₹)</label>
+          <input
+            type="number"
+            id="paid-amount"
+            name="paidAmount"
+            value="{{ order.paidAmount or 0 }}"
+            class="admin-input"
+          />
+        </div>
+
+        <!-- Internal Notes -->
+        <div class="form-group">
+          <label for="admin-note">Internal Atelier Note</label>
+          <textarea
+            name="adminNote"
+            id="admin-note"
+            class="admin-textarea"
+            rows="4"
+            placeholder="Courier name, AWB tracking code, dispatch date, or custom sizing notes..."
+          >{{ order.adminNote or '' }}</textarea>
+          <span class="muted" style="font-size:11px;">Internal only — not visible to customer.</span>
+        </div>
+
+        <button type="submit" class="btn gold btn-block">Save Status &amp; Payment Updates</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

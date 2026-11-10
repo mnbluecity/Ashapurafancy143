@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+<!-- ==========================================================================
+     PAGE: SHOP / PRODUCTS CATALOGUE (shop.html)
+     Description: Full catalogue view with category filtering.
+     You can edit headings, filters, grid columns, and messages below.
+     ========================================================================== -->
+
+{% block title %}Shop Collection · {{ site.storeName or "Ashapura Jewels" }}{% endblock %}
+
+{% block content %}
+<div class="page">
+  <!-- Page Header -->
+  <p class="eyebrow">Jewellery Catalogue</p>
+  <h1>
+    {% if cat != 'all' %}
+      {{ cat_name(cat) }}
+    {% else %}
+      All Jewellery Pieces
+    {% endif %}
+  </h1>
+
+  <p class="muted" style="max-width:540px;">
+    Explore our complete collection of handcrafted Indian jewellery — from royal bridal necklaces and temple haar to delicate everyday earrings and rings.
+  </p>
+
+  <!-- Category Filter Chips -->
+  <div class="filters">
+    <a class="chip {% if cat == 'all' %}on{% endif %}" href="{{ url_for('shop') }}">
+      All Pieces
+    </a>
+    {% for c in site.categories %}
+    <a class="chip {% if cat == c.id %}on{% endif %}" href="{{ url_for('shop', cat=c.id) }}">
+      {{ c.name }}
+    </a>
+    {% endfor %}
+  </div>
+
+  <!-- Products Grid -->
+  <div class="grid">
+    {% for product in items %}
+      {% include "_card.html" %}
+    {% else %}
+      <div style="grid-column: 1 / -1; padding: 48px 0; text-align: center;">
+        <h3 style="font-size:24px; margin-bottom:8px;">No pieces found in this category</h3>
+        <p class="muted">Check back soon or explore our other collections.</p>
+        <a class="btn gold" href="{{ url_for('shop') }}" style="margin-top:16px;">View All Pieces &rarr;</a>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

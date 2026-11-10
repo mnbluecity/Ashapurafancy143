@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+
+<!-- ==========================================================================
+     PAGE: MY ORDERS (my_orders.html)
+     Description: Customer order history, tracking, payment status, and balances.
+     ========================================================================== -->
+
+{% block title %}My Orders · {{ site.storeName or "Ashapura Jewels" }}{% endblock %}
+
+{% block content %}
+<div class="page" style="max-width: 960px; margin: 0 auto;">
+  <div class="admin-page-header">
+    <div>
+      <div class="eyebrow">Customer Orders</div>
+      <h1 class="admin-title">My Orders</h1>
+      <p class="muted" style="margin:4px 0 0;font-size:14px;">
+        Track your previous orders, view fulfillment progress, and verify payment details.
+      </p>
+    </div>
+  </div>
+
+  <!-- Phone / WhatsApp Number Order Lookup Box -->
+  <div class="admin-section-box" style="padding: 20px; margin-bottom: 24px;">
+    <form method="post" action="{{ url_for('my_orders_lookup') }}" style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;">
+      <div style="flex:1;min-width:240px;">
+        <label for="order-lookup-query" style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px;">
+          Find Orders by Mobile / WhatsApp Number or Ref ID
+        </label>
+        <input
+          type="text"
+          id="order-lookup-query"
+          name="query"
+          value="{{ query }}"
+          placeholder="Enter 10-digit mobile number or AJ-... ID"
+          required
+          class="admin-input"
+          style="background:#fff;border:1px solid var(--line);padding:10px 14px;border-radius:4px;width:100%;box-sizing:border-box;"
+        />
+      </div>
+      <button type="submit" class="btn gold" style="min-height:42px;">Search Orders &rarr;</button>
+    </form>
+    {% if query %}
+      <div class="muted small-date" style="margin-top:10px;">
+        Showing search results for: <strong>{{ query }}</strong> &middot;
+        <a href="{{ url_for('my_orders_page') }}" style="text-decoration:underline;">Clear Search</a>
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- Orders List -->
+  {% if orders %}
+    <div class="my-orders-list" style="display:flex;flex-direction:column;gap:20px;">
+      {% for o in orders %}
+      <div class="admin-card-box" style="padding:24px;border-radius:4px;">
+        <!-- Order Header -->
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:16px;">
+          <div>
+            <div style="font-size:12px;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;">Order Reference</div>
+            <strong style="font-size:18px;font-family:monospace;letter-spacing:0.06em;color:var(--gold-deep);">{{ o.id }}</strong>
+            <div class="muted small-date">Placed on {{ o.createdAt.replace('T', ' ') if o.createdAt else 'Recently' }}</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <!-- Order Fulfillment Badge -->
+            <span class="badge {{ o.status }}" style="font-size:12px;padding:5px 12px;">
+              {{ o.status|capitalize }}
+            </span>
+            <!-- Payment Status Badge -->
+            {% set pay_stat = o.paymentStatus or 'Pending' %}
+            <span class="badge {% if pay_stat == 'Fully Paid' %}confirmed{% elif pay_stat in ['Partially Paid', 'Advance Payment Pending', 'Pending'] %}pending{% else %}cancelled{% endif %}" style="font-size:12px;padding:5px 12px;">
+              💳 {{ pay_stat }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Ordered Items Preview -->
+        <div class="order-items-preview-box" style="display:flex;flex-direction:column;gap:12px;margin-bottom:16px;">
+          {% for item in (o['items'] if o.get('items') else []) %}
+          <div style="display:flex;align-items:center;gap:14px;border-bottom:1px dashed var(--line);padding-bottom:10px;">
+            <img src="{{ item.image or '/static/favicon.svg' }}" alt="{{ item.name }}" style="width:48px;height:60px;object-fit:cover;border-radius:2px;background:var(--blush);" />
+            <div style="flex:1;">
+              <strong style="font-size:15px;display:block;">{{ item.name }}</strong>
+              <div class="muted small-phone">{{ inr(item.price) }} &times; {{ item.qty }}</div>
+            </div>
+            <div style="font-weight:500;">
+              {{ inr(item.price * item.qty) }}
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+
+        <!-- Financial Summary Breakdown -->
+        <div style="background:#faf8f5;border:1px solid var(--line);border-radius:4px;padding:14px 18px;display:grid;grid-template-columns:repeat(auto-fit, minmax(140px, 1fr));gap:12px;">
+          <div>
+            <span class="detail-label">Payment Method</span>
+            <strong>{{ o.paymentMethod or 'Cash on Delivery (COD)' }}</strong>
+          </div>
+          <div>
+            <span class="detail-label">Shipping</span>
+            <strong>{% if o.shippingCharge and o.shippingCharge > 0 %}{{ inr(o.shippingCharge) }}{% else %}FREE{% endif %}</strong>
+          </div>
+          <div>
+            <span class="detail-label">Grand Total</span>
+            <strong style="color:var(--gold-deep);font-size:16px;">{{ inr(o.total) }}</strong>
+          </div>
+          {% if o.bookingAmount and o.bookingAmount > 0 %}
+          <div>
+            <span class="detail-label">Advance Booking Paid</span>
+            <strong style="color:#389e0d;">{{ inr(o.paidAmount or o.bookingAmount) }}</strong>
+          </div>
+          <div>
+            <span class="detail-label">Remaining Balance</span>
+            <strong style="color:#d46b08;">{{ inr(o.remainingAmount or (o.total - o.bookingAmount)) }}</strong>
+          </div>
+          {% endif %}
+        </div>
+
+        <!-- Customer Communication & Support -->
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:16px;">
+          <div class="muted small-phone">
+            Deliver to: <strong>{{ o.customer.name }}</strong> &middot; {{ o.customer.city }} ({{ o.customer.pincode }})
+          </div>
+          <div>
+            <a
+              href="https://wa.me/{{ site.whatsapp }}?text=Hello%20Ashapura%20Jewels,%20I%20have%20an%20inquiry%20regarding%20my%20Order%20ID:%20{{ o.id }}."
+              target="_blank"
+              class="wa-btn"
+              style="padding:8px 14px;font-size:12px;"
+            >
+              💬 WhatsApp Concierge for this Order
+            </a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <!-- Empty State -->
+    <div class="admin-section-box" style="text-align:center;padding:56px 20px;">
+      <div style="font-size:40px;margin-bottom:12px;">🛍️</div>
+      <h2 style="font-size:24px;margin-bottom:8px;">No orders found</h2>
+      <p class="muted" style="max-width:440px;margin:0 auto 24px;">
+        {% if query %}
+          We couldn't find any orders matching "{{ query }}". Please verify your mobile number or order ID.
+        {% else %}
+          Enter your mobile number above to view your order history, or browse our fine jewellery collections.
+        {% endif %}
+      </p>
+      <a class="btn gold" href="{{ url_for('shop') }}">Browse The Collection &rarr;</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

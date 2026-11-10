@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+<!-- ==========================================================================
+     PAGE: CONTACT / VISIT THE ATELIER (contact.html)
+     Description: Physical atelier salon address, visiting hours, and concierge.
+     You can edit headings, addresses, phone numbers, and buttons below.
+     ========================================================================== -->
+
+{% block title %}Visit Atelier · {{ site.storeName or "Ashapura Jewels" }}{% endblock %}
+
+{% block content %}
+<div class="page">
+  <!-- Eyebrow & Main Title -->
+  <p class="eyebrow">Visit Us</p>
+  <h1>The Atelier Salon</h1>
+
+  <!-- Introduction -->
+  <p class="lede" style="max-width:560px;">
+    {{ site.contactIntro or "We welcome private viewings and bespoke consultations by appointment at our atelier salon in Mumbai." }}
+  </p>
+
+  <!-- Contact & Salon Details Box -->
+  <div class="notice" style="margin-top:36px;max-width:580px;background:#fff;border:1px solid var(--line);border-radius:4px;padding:28px;box-shadow:0 2px 10px rgba(0,0,0,0.03);">
+    <!-- Physical Address -->
+    <div style="margin-bottom:18px;">
+      <span class="detail-label">Salon Address</span>
+      <p style="margin:4px 0 0;font-size:15px;line-height:1.6;">
+        <strong>{{ site.address or "Shop 12, Heritage Arcade, Zaveri Bazaar, Mumbai 400002" }}</strong>
+      </p>
+    </div>
+
+    <!-- Visiting Hours -->
+    <div style="margin-bottom:18px;">
+      <span class="detail-label">Visiting Hours</span>
+      <p style="margin:4px 0 0;font-size:15px;">
+        {{ site.hours or "Monday – Saturday, 11:00 AM – 8:00 PM (Closed Sundays)" }}
+      </p>
+    </div>
+
+    <!-- Telephone & Customer Email -->
+    <div style="margin-bottom:24px;">
+      <span class="detail-label">Direct Concierge</span>
+      <p style="margin:4px 0 0;font-size:15px;line-height:1.6;">
+        <a href="tel:{{ site.phone }}" style="font-weight:500;">📞 {{ site.phone or "+91 98200 12345" }}</a><br />
+        <a href="mailto:{{ site.email }}" class="muted">✉️ {{ site.email or "concierge@ashapurajewels.com" }}</a>
+      </p>
+    </div>
+
+    <!-- Direct WhatsApp Link Button -->
+    {% if site.whatsapp %}
+    <div style="border-top:1px solid var(--line);padding-top:20px;">
+      <a
+        class="btn gold btn-block"
+        href="https://wa.me/{{ site.whatsapp }}"
+        target="_blank"
+        rel="noreferrer"
+      >
+        💬 Message Concierge on WhatsApp
+      </a>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
