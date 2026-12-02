@@ -1,0 +1,249 @@
+[
+  {
+    "id": "AJ-261105-BF38",
+    "createdAt": "2026-11-05T14:49:00",
+    "status": "confirmed",
+    "orderType": "retail",
+    "customer": {
+      "name": "Mukul Namdev",
+      "phone": "09509011612",
+      "whatsapp": "919876543210",
+      "email": "mnbluecity@gmail.com",
+      "address": "4/H/29 Kudi Bhagtasani Housing Board",
+      "city": "Jodhpur",
+      "state": "Rajasthan",
+      "stateCode": "RJ",
+      "pincode": "342005"
+    },
+    "items": [
+      {
+        "id": "p6",
+        "name": "Aarohi Gold Bangles (Pair)",
+        "price": 78000,
+        "image": "https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=900&q=80",
+        "qty": 1
+      }
+    ],
+    "subtotal": 78000,
+    "shippingCharge": 59,
+    "advanceRequired": 7806,
+    "bookingAmount": 7806,
+    "paidAmount": 7806,
+    "remainingAmount": 70253,
+    "paymentMethod": "COD",
+    "paymentStatus": "Partially Paid",
+    "transactionRef": "",
+    "total": 78059,
+    "notes": "",
+    "adminNote": "",
+    "paymentVerifiedAt": "2026-11-05T14:49:33",
+    "verifiedBy": "Admin"
+  },
+  {
+    "id": "AJ-261104-313D",
+    "createdAt": "2026-11-04T23:18:36",
+    "status": "confirmed",
+    "orderType": "retail",
+    "customer": {
+      "name": "mj",
+      "phone": "09509011612",
+      "whatsapp": "0987654321",
+      "email": "mnbluecity@gmail.com",
+      "address": "4/H/29 Kudi Bhagtasani Housing Board",
+      "city": "Jodhpur",
+      "pincode": "342005"
+    },
+    "items": [
+      {
+        "id": "p13",
+        "name": "Kamala Black-bead Mangalsutra",
+        "price": 72000,
+        "image": "https://images.unsplash.com/photo-1611085583191-a3b181a88401?auto=format&fit=crop&w=900&q=80",
+        "qty": 1
+      }
+    ],
+    "subtotal": 72000,
+    "shippingCharge": 0,
+    "bookingAmount": 7200,
+    "paidAmount": 500,
+    "remainingAmount": 71500,
+    "paymentMethod": "COD",
+    "paymentStatus": "Partially Paid",
+    "transactionRef": "",
+    "total": 72000,
+    "notes": "",
+    "adminNote": "Test note from verification"
+  },
+  {
+    "id": "AJ-261104-2088",
+    "createdAt": "2026-11-04T14:28:18",
+    "status": "cancelled",
+    "orderType": "retail",
+    "customer": {
+      "name": "mukul",
+      "phone": "0987654321",
+      "whatsapp": "0987654321",
+      "email": "mnbluecity@gmail.com",
+      "address": "4/H/29 Kudi Bhagtasani Housing Board",
+      "city": "Jodhpur",
+      "pincode": "342005"
+    },
+    "items": [
+      {
+        "id": "p10",
+        "name": "Sitara Statement Cuff",
+        "price": 56000,
+        "image": "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=900&q=80",
+        "qty": 3
+      }
+    ],
+    "subtotal": 168000,
+    "shippingCharge": 0,
+    "bookingAmount": 16800,
+    "paidAmount": 0,
+    "remainingAmount": 168000,
+    "paymentMethod": "UPI",
+    "paymentStatus": "Pending",
+    "transactionRef": "",
+    "total": 168000,
+    "notes": "",
+    "adminNote": ""
+  },
+  {
+    "id": "AJ-261103-6562",
+    "createdAt": "2026-11-03T11:28:07",
+    "status": "cancelled",
+    "customer": {
+      "name": "MUKUL",
+      "phone": "90123445678",
+      "email": "",
+      "address": "KBHB",
+      "city": "JODHPUR",
+      "pincode": "342005"
+    },
+    "items": [
+      {
+        "id": "p25",
+        "name": "Indira Long Haar",
+        "price": 210000,
+        "image": "https://images.unsplash.com/photo-1602173574767-37ac01994b2a?auto=format&fit=crop&w=900&q=80",
+        "qty": 2
+      }
+    ],
+    "total": 420000,
+    "notes": "",
+    "adminNote": "",
+    "paymentStatus": "Pending",
+    "paidAmount": 0,
+    "remainingAmount": 420000
+  },
+  {
+    "id": "AJ-261031-6B6E",
+    "createdAt": "2026-10-31T21:42:28",
+    "status": "cancelled",
+    "customer": {
+      "name": "ss",
+      "phone": "09509011612",
+      "email": "mnbluecity@gmail.com",
+      "address": "sdd",
+      "city": "Jodhpur",
+      "pincode": "342005"
+    },
+    "items": [
+      {
+        "id": "p1",
+        "name": "Noor Polki Necklace",
+        "price": 185000,
+        "image": "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=80",
+        "qty": 1
+      }
+    ],
+    "total": 185000,
+    "notes": "",
+    "adminNote": ""
+  },
+  {
+    "id": "AJ-261014-08DE",
+    "createdAt": "2026-10-14T12:08:52",
+    "status": "cancelled",
+    "customer": {
+      "name": "Mukul Namdev",
+      "phone": "09509011612",
+      "email": "mnbluecity@gmail.com",
+      "address": "4/H/29 Kudi Bhagtasani Housing Board",
+      "city": "Jodhpur",
+      "pincode": "342005"
+    },
+    "items": [
+      {
+        "id": "p25",
+        "name": "Indira Long Haar",
+        "price": 210000,
+        "image": "https://images.unsplash.com/photo-1602173574767-37ac01994b2a?auto=format&fit=crop&w=900&q=80",
+        "qty": 1
+      }
+    ],
+    "total": 210000,
+    "notes": "",
+    "adminNote": "",
+    "paymentStatus": "Pending",
+    "paidAmount": 0,
+    "remainingAmount": 210000
+  },
+  {
+    "id": "AJ-261014-5E9C",
+    "createdAt": "2026-10-14T11:26:24",
+    "status": "cancelled",
+    "customer": {
+      "name": "Mukul Namdev",
+      "phone": "09509011612",
+      "email": "mnbluecity@gmail.com",
+      "address": "4/H/29 Kudi Bhagtasani Housing Board",
+      "city": "Jodhpur",
+      "pincode": "342005"
+    },
+    "items": [
+      {
+        "id": "p7",
+        "name": "Chameli Floral Necklace",
+        "price": 64000,
+        "image": "https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?auto=format&fit=crop&w=900&q=80",
+        "qty": 1
+      }
+    ],
+    "total": 64000,
+    "notes": "",
+    "adminNote": "",
+    "paymentStatus": "Pending",
+    "paidAmount": 0,
+    "remainingAmount": 64000
+  },
+  {
+    "id": "AJ-261012-6D05",
+    "createdAt": "2026-10-12T13:06:41",
+    "status": "cancelled",
+    "customer": {
+      "name": "Ananya Shah",
+      "phone": "9876543210",
+      "email": "ananya@example.com",
+      "address": "12 Sea View, Marine Drive",
+      "city": "Mumbai",
+      "pincode": "400020"
+    },
+    "items": [
+      {
+        "id": "p1",
+        "name": "Noor Polki Necklace",
+        "price": 185000,
+        "image": "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=900&q=80",
+        "qty": 1
+      }
+    ],
+    "total": 185000,
+    "notes": "",
+    "adminNote": "",
+    "paymentStatus": "Pending",
+    "paidAmount": 0,
+    "remainingAmount": 185000
+  }
+]

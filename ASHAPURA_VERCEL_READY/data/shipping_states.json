@@ -1,0 +1,326 @@
+[
+  {
+    "code": "AP",
+    "name": "Andhra Pradesh",
+    "type": "State",
+    "regularCharge": 49,
+    "codCharge": 69,
+    "freeShippingEligible": true,
+    "enabled": true
+  },
+  {
+    "code": "AR",
+    "name": "Arunachal Pradesh",
+    "type": "State",
+    "regularCharge": 79,
+    "codCharge": 99,
+    "freeShippingEligible": true,
+    "enabled": true
+  },
+  {
+    "code": "AS",
+    "name": "Assam",
+    "type": "State",
+    "regularCharge": 69,
+    "codCharge": 89,
+    "freeShippingEligible": true,
+    "enabled": true
+  },
+  {
+    "code": "BR",
+    "name": "Bihar",
+    "type": "State",
+    "regularCharge": 49,
+    "codCharge": 69,
+    "freeShippingEligible": true,
+    "enabled": true
+  },
+  {
+    "code": "CG",
+    "name": "Chhattisgarh",
+    "type": "State",
+    "regularCharge": 49,
+    "codCharge": 69,
+    "freeShippingEligible": true,
+    "enabled": true
+  },
+  {
+    "code": "GA",
+    "name": "Goa",
+    "type": "State",
+    "regularCharge": 49,
+    "codCharge": 69,
+    "freeShippingEligible": true,
+    "enabled": true
+  },
+  {
+    "code": "GJ",
+    "name": "Gujarat",
+    "type": "State",
+    "regularCharge": 49,
+    "codCharge": 69,
+    "freeShippingEligible": true,
+    "enabled": true
+  },
+  {
+    "code": "HR",
+    "name": "Haryana",
+    "type": "State",
+    "regularCharge": 49,
+    "codCharge": 69,
+    "freeShippingEligible": true,
+    "enabled": true
+  },
+  {
+    "code": "HP",
+    "name": "Himachal Pradesh",
+    "type": "State",
+    "regularCharge": 59,
+    "codCharge": 79,
+    "freeShippingEligible": true,
+    "enabled": true
+  },
+  {
+    "code": "JH",
+    "name": "Jharkhand",
+    "type": "State",
+    "regularCharge": 49,
+    "codCharge": 69,
+    "freeShippingEligible": true,
+    "enabled": true
+  },
+  {
+    "code": "KA",
+    "name": "Karnataka",
+    "type": "State",
+    "regularCharge": 49,
+    "codCharge": 69,
+    "freeShippingEligible": true,
+    "enabled": true
+  },
+  {
+    "code": "KL",
+    "name": "Kerala",
+    "type": "State",
+    "regularCharge": 49,
+    "codCharge": 69,
+    "freeShippingEligible": true,
+    "enabled": true
+  },
+  {
+    "code": "MP",
+    "name": "Madhya Pradesh",
+    "type": "State",
+    "regularCharge": 49,
+    "codCharge": 69,
+    "freeShippingEligible": true,
+    "enabled": true
+  },
+  {
+    "code": "MH",
+    "name": "Maharashtra",
+    "type": "State",
+    "regularCharge": 55,
+    "codCharge": 75,
+    "freeShippingEligible": true,
+    "enabled": true
+  },
+  {
+    "code": "MN",
+    "name": "Manipur",
+    "type": "State",
+    "regularCharge": 79,
+    "codCharge": 99,
+    "freeShippingEligible": true,
+    "enabled": true
+  },
+  {
+    "code": "ML",
+    "name": "Meghalaya",
+    "type": "State",
+    "regularCharge": 79,
+    "codCharge": 99,
+    "freeShippingEligible": true,
+    "enabled": true
+  },
+  {
+    "code": "MZ",
+    "name": "Mizoram",
+    "type": "State",
+    "regularCharge": 79,
+    "codCharge": 99,
+    "freeShippingEligible": true,
+    "enabled": true
+  },
+  {
+    "code": "NL",
+    "name": "Nagaland",
+    "type": "State",
+    "regularCharge": 79,
+    "codCharge": 99,
+    "freeShippingEligible": true,
+    "enabled": true
+  },
+  {
+    "code": "OD",
+    "name": "Odisha",
+    "type": "State",
+    "regularCharge": 49,
+    "codCharge": 69,
+    "freeShippingEligible": true,
+    "enabled": true
+  },
+  {
+    "code": "PB",
+    "name": "Punjab",
+    "type": "State",
+    "regularCharge": 49,
+    "codCharge": 69,
+    "freeShippingEligible": true,
+    "enabled": true
+  },
+  {
+    "code": "RJ",
+    "name": "Rajasthan",
+    "type": "State",
+    "regularCharge": 39,
+    "codCharge": 59,
+    "freeShippingEligible": true,
+    "enabled": true
+  },
+  {
+    "code": "SK",
+    "name": "Sikkim",
+    "type": "State",
+    "regularCharge": 69,
+    "codCharge": 89,
+    "freeShippingEligible": true,
+    "enabled": true
+  },
+  {
+    "code": "TN",
+    "name": "Tamil Nadu",
+    "type": "State",
+    "regularCharge": 49,
+    "codCharge": 69,
+    "freeShippingEligible": true,
+    "enabled": true
+  },
+  {
+    "code": "TS",
+    "name": "Telangana",
+    "type": "State",
+    "regularCharge": 49,
+    "codCharge": 69,
+    "freeShippingEligible": true,
+    "enabled": true
+  },
+  {
+    "code": "TR",
+    "name": "Tripura",
+    "type": "State",
+    "regularCharge": 79,
+    "codCharge": 99,
+    "freeShippingEligible": true,
+    "enabled": true
+  },
+  {
+    "code": "UP",
+    "name": "Uttar Pradesh",
+    "type": "State",
+    "regularCharge": 49,
+    "codCharge": 69,
+    "freeShippingEligible": true,
+    "enabled": true
+  },
+  {
+    "code": "UK",
+    "name": "Uttarakhand",
+    "type": "State",
+    "regularCharge": 59,
+    "codCharge": 79,
+    "freeShippingEligible": true,
+    "enabled": true
+  },
+  {
+    "code": "WB",
+    "name": "West Bengal",
+    "type": "State",
+    "regularCharge": 49,
+    "codCharge": 69,
+    "freeShippingEligible": true,
+    "enabled": true
+  },
+  {
+    "code": "AN",
+    "name": "Andaman and Nicobar Islands",
+    "type": "Union Territory",
+    "regularCharge": 99,
+    "codCharge": 129,
+    "freeShippingEligible": true,
+    "enabled": true
+  },
+  {
+    "code": "CH",
+    "name": "Chandigarh",
+    "type": "Union Territory",
+    "regularCharge": 49,
+    "codCharge": 69,
+    "freeShippingEligible": true,
+    "enabled": true
+  },
+  {
+    "code": "DH",
+    "name": "Dadra and Nagar Haveli and Daman and Diu",
+    "type": "Union Territory",
+    "regularCharge": 49,
+    "codCharge": 69,
+    "freeShippingEligible": true,
+    "enabled": true
+  },
+  {
+    "code": "DL",
+    "name": "Delhi",
+    "type": "Union Territory",
+    "regularCharge": 49,
+    "codCharge": 69,
+    "freeShippingEligible": true,
+    "enabled": true
+  },
+  {
+    "code": "JK",
+    "name": "Jammu and Kashmir",
+    "type": "Union Territory",
+    "regularCharge": 69,
+    "codCharge": 89,
+    "freeShippingEligible": true,
+    "enabled": true
+  },
+  {
+    "code": "LA",
+    "name": "Ladakh",
+    "type": "Union Territory",
+    "regularCharge": 89,
+    "codCharge": 119,
+    "freeShippingEligible": true,
+    "enabled": true
+  },
+  {
+    "code": "LD",
+    "name": "Lakshadweep",
+    "type": "Union Territory",
+    "regularCharge": 99,
+    "codCharge": 129,
+    "freeShippingEligible": true,
+    "enabled": true
+  },
+  {
+    "code": "PY",
+    "name": "Puducherry",
+    "type": "Union Territory",
+    "regularCharge": 49,
+    "codCharge": 69,
+    "freeShippingEligible": true,
+    "enabled": true
+  }
+]

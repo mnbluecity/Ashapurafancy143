@@ -1,0 +1,432 @@
+{% extends "base.html" %}
+
+<!-- ==========================================================================
+     PAGE: CHECKOUT (checkout.html)
+     Description: Order placement, retail vs wholesale selection, mandatory
+                  WhatsApp validation, dynamic shipping, booking & payments.
+     ========================================================================== -->
+
+{% block title %}Checkout &amp; Order Placement · {{ site.storeName or "Ashapura Jewels" }}{% endblock %}
+
+{% block content %}
+<div class="page" style="max-width: 840px; margin: 0 auto;">
+  <!-- Page Header -->
+  <div class="eyebrow">Order Placement</div>
+  <h1>Checkout &amp; Delivery</h1>
+  <p class="muted" style="max-width:540px; margin-bottom: 24px;">
+    Pay on confirmation or online — our atelier concierge will verify sizing, availability, and delivery scheduling.
+  </p>
+
+  <!-- ========================================================================
+       SECTION 1: RETAIL VS WHOLESALE ORDER SELECTION (Feature 9)
+       ======================================================================== -->
+  <div class="order-type-selection-card" style="background:#fff;border:1px solid var(--line);border-radius:4px;padding:24px;margin-bottom:28px;box-shadow:0 2px 10px rgba(0,0,0,0.03);">
+    <h3 style="margin:0 0 6px;font-size:18px;">What type of order would you like to place?</h3>
+    <p class="muted" style="margin:0 0 16px;font-size:13px;">Choose Retail for individual purchases, or Wholesale for bulk inquiries and trade rates.</p>
+
+    <div class="order-type-grid" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:14px;">
+      <!-- Retail Option -->
+      <label class="order-type-card active" id="card-retail" style="cursor:pointer;border:2px solid var(--gold);padding:16px;border-radius:4px;display:flex;align-items:center;gap:12px;background:#faf8f5;">
+        <input type="radio" name="orderTypeChoice" value="retail" checked style="accent-color:var(--gold);width:18px;height:18px;" />
+        <div>
+          <strong style="display:block;font-size:15px;">🛍️ Retail Order</strong>
+          <small class="muted" style="font-size:12px;">Standard purchase with doorstep delivery</small>
+        </div>
+      </label>
+
+      <!-- Wholesale Option (if enabled by admin) -->
+      {% if site.wholesaleEnabled %}
+      <label class="order-type-card" id="card-wholesale" style="cursor:pointer;border:1px solid var(--line);padding:16px;border-radius:4px;display:flex;align-items:center;gap:12px;background:#fff;">
+        <input type="radio" name="orderTypeChoice" value="wholesale" style="accent-color:var(--gold);width:18px;height:18px;" />
+        <div>
+          <strong style="display:block;font-size:15px;">📦 Wholesale Order</strong>
+          <small class="muted" style="font-size:12px;">Bulk rates, trade pricing &amp; custom orders</small>
+        </div>
+      </label>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       WHOLESALE ENQUIRY INFORMATION BLOCK (Feature 9.C & 9.D)
+       Displayed ONLY when Wholesale is chosen. Does not process retail order.
+       ======================================================================== -->
+  <div class="wholesale-info-block" id="wholesale-container" style="display:none;background:#fff;border:1px solid var(--gold);border-radius:4px;padding:32px 24px;box-shadow:0 4px 20px rgba(0,0,0,0.06);margin-bottom:32px;">
+    <div style="display:inline-block;background:rgba(212,181,122,0.18);color:var(--gold-deep);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;padding:4px 10px;border-radius:99px;font-weight:600;margin-bottom:12px;">
+      Trade &amp; Bulk Purchasing
+    </div>
+
+    <h2 style="font-size:26px;margin:0 0 10px;">
+      {{ site.wholesaleHeading or "Interested in placing a Wholesale Order?" }}
+    </h2>
+
+    <p class="muted" style="font-size:15px;line-height:1.7;margin:0 0 24px;">
+      {{ site.wholesaleMessage or "Thank you for your interest in wholesale purchasing! For wholesale pricing, bulk orders and special offers, please contact us directly using the contact numbers below." }}
+    </p>
+
+    <!-- Wholesale Contact Numbers -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:16px;background:#faf8f5;border:1px solid var(--line);padding:20px;border-radius:4px;margin-bottom:28px;">
+      <div>
+        <span class="detail-label">Wholesale Contact Number 1</span>
+        <a href="tel:{{ site.wholesalePhone1 or site.phone }}" style="font-size:16px;font-weight:600;color:var(--ink);">
+          📞 {{ site.wholesalePhone1 or site.phone }}
+        </a>
+      </div>
+
+      {% if site.wholesalePhone2 %}
+      <div>
+        <span class="detail-label">Wholesale Contact Number 2</span>
+        <a href="tel:{{ site.wholesalePhone2 }}" style="font-size:16px;font-weight:600;color:var(--ink);">
+          📞 {{ site.wholesalePhone2 }}
+        </a>
+      </div>
+      {% endif %}
+
+      <div>
+        <span class="detail-label">WhatsApp Contact Number</span>
+        <span style="font-size:16px;font-weight:600;color:#25d366;">
+          💬 {{ site.wholesaleWhatsapp or site.whatsapp }}
+        </span>
+      </div>
+    </div>
+
+    <!-- Wholesale Action Buttons -->
+    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+      <a
+        href="https://wa.me/{{ site.wholesaleWhatsapp or site.whatsapp }}?text=Hello%20Ashapura%20Jewels,%20I%20am%20interested%20in%20placing%20a%20Wholesale%20Order%20for%20my%20business."
+        target="_blank"
+        class="btn gold"
+        style="flex:1;min-width:180px;"
+      >
+        💬 {{ site.wholesaleBtnWhatsapp or "Contact on WhatsApp" }}
+      </a>
+
+      <a
+        href="tel:{{ site.wholesalePhone1 or site.phone }}"
+        class="btn ghost"
+        style="flex:1;min-width:140px;"
+      >
+        📞 {{ site.wholesaleBtnCall or "Call Now" }}
+      </a>
+
+      <button
+        type="button"
+        class="btn ghost"
+        id="btn-back-to-retail"
+        style="flex:1;min-width:140px;"
+      >
+        &larr; {{ site.wholesaleBtnBack or "Back to Order" }}
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       RETAIL ORDER FLOW (Checkout Form)
+       ======================================================================== -->
+  <div id="retail-checkout-container">
+    <!-- Live Cart Summary & Price Breakdown Card -->
+    <div class="admin-card-box" style="margin-bottom:28px;padding:20px;border-radius:4px;">
+      <h3 style="margin:0 0 14px;font-size:18px;">Order Summary</h3>
+      <div id="checkout-summary-breakdown" style="display:flex;flex-direction:column;gap:8px;font-size:14px;">
+        <div style="display:flex;justify-content:space-between;">
+          <span>Bag Subtotal</span>
+          <strong id="summary-subtotal">₹0</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;">
+          <span>Shipping Charge</span>
+          <strong id="summary-shipping" style="color:#389e0d;">Calculating...</strong>
+        </div>
+        {% if site.bookingEnabled %}
+        <div style="display:flex;justify-content:space-between;color:var(--gold-deep);padding-top:4px;border-top:1px dashed var(--line);">
+          <span>Advance Booking Amount Payable Now</span>
+          <strong id="summary-booking">₹0</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;color:var(--muted);font-size:13px;">
+          <span>Remaining Balance Payable on Delivery</span>
+          <strong id="summary-remaining">₹0</strong>
+        </div>
+        {% endif %}
+        <div style="display:flex;justify-content:space-between;padding-top:10px;margin-top:6px;border-top:2px solid var(--ink);font-size:18px;">
+          <strong>Total Amount</strong>
+          <strong id="summary-total" style="color:var(--gold-deep);">₹0</strong>
+        </div>
+      </div>
+      <div id="shipping-banner-note" style="margin-top:10px;font-size:12px;color:var(--muted);">
+        {% if site.freeShippingPromoEnabled %}
+          🚚 Free delivery applies on orders of ₹{{ site.freeShippingThreshold or 499 }} and above!
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Retail Checkout Form -->
+    <form class="form" id="checkout-form">
+      <input type="hidden" name="orderType" value="retail" />
+
+      <!-- Section: Customer Identity & WhatsApp -->
+      <h3 style="margin:0 0 4px;font-size:18px;">1. Contact &amp; Verification Details</h3>
+
+      <!-- Full Name -->
+      <div class="form-group">
+        <label for="customer-name">Full Name <span style="color:#cf1322;">*</span></label>
+        <input type="text" id="customer-name" name="name" placeholder="e.g. Ananya Sharma" required />
+      </div>
+
+      <div class="row2">
+        <!-- Calling Phone -->
+        <div class="form-group">
+          <label for="customer-phone">Calling Phone Number <span style="color:#cf1322;">*</span></label>
+          <input type="tel" id="customer-phone" name="phone" placeholder="e.g. 9820012345" required />
+        </div>
+
+        <!-- Mandatory WhatsApp Number (Feature 5) -->
+        <div class="form-group">
+          <label for="customer-whatsapp">
+            WhatsApp Number (Mandatory) <span style="color:#cf1322;">*</span>
+          </label>
+          <input
+            type="tel"
+            id="customer-whatsapp"
+            name="whatsapp"
+            placeholder="e.g. 9820012345 (10 digits)"
+            required
+          />
+          <small class="muted" style="font-size:11px;">Verification &amp; delivery updates are sent here.</small>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="customer-email">Email Address (Optional)</label>
+        <input type="email" id="customer-email" name="email" placeholder="e.g. ananya@example.com" />
+      </div>
+
+      <!-- Section: Delivery Address -->
+      <h3 style="margin:20px 0 4px;font-size:18px;">2. Shipping Address</h3>
+
+      <div class="form-group">
+        <label for="customer-address">Complete Street Address <span style="color:#cf1322;">*</span></label>
+        <textarea id="customer-address" name="address" placeholder="Flat / House number, Building name, Street, Landmark" required></textarea>
+      </div>
+
+      <div class="row2">
+        <div class="form-group">
+          <label for="customer-state">Delivery State / UT <span style="color:#cf1322;">*</span></label>
+          <select id="customer-state" name="state" required class="admin-select" style="background:#fff;border:1px solid var(--line);padding:10px 12px;border-radius:4px;width:100%;">
+            <option value="">-- Select Indian State / UT --</option>
+            {% for st in states %}
+              <option value="{{ st.name }}" data-code="{{ st.code }}" data-reg="{{ st.regularCharge }}" data-cod="{{ st.codCharge }}" data-free="{{ '1' if st.freeShippingEligible else '0' }}">
+                {{ st.name }} ({{ st.type }})
+              </option>
+            {% endfor %}
+          </select>
+          <small class="muted" style="font-size:11px;">Shipping charges are calculated dynamically based on state.</small>
+        </div>
+
+        <div class="form-group">
+          <label for="customer-city">City <span style="color:#cf1322;">*</span></label>
+          <input type="text" id="customer-city" name="city" placeholder="e.g. Mumbai" required />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="customer-pincode">PIN Code <span style="color:#cf1322;">*</span></label>
+        <input type="text" id="customer-pincode" name="pincode" placeholder="e.g. 400001" required />
+      </div>
+
+      <div class="form-group">
+        <label for="customer-notes">Special Note for the Atelier (Optional)</label>
+        <textarea id="customer-notes" name="notes" placeholder="Custom ring sizing, gift wrap, or specific delivery timings..."></textarea>
+      </div>
+
+      <!-- Section 3: Payment Method Options (Feature 8 & Requirements 1, 2) -->
+      <h3 style="margin:20px 0 4px;font-size:18px;">3. Payment Method</h3>
+      <div class="payment-methods-grid" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:12px;margin-bottom:16px;">
+        <!-- Cash on Delivery with UPI Advance -->
+        {% if site.paymentCodEnabled %}
+        <label class="payment-card active" style="border:2px solid var(--gold);padding:14px;border-radius:4px;cursor:pointer;background:#faf8f5;display:flex;align-items:flex-start;gap:10px;">
+          <input type="radio" name="paymentMethod" value="COD" checked style="accent-color:var(--gold);margin-top:3px;" />
+          <div>
+            <strong style="display:block;font-size:14px;">💵 Cash on Delivery (COD)</strong>
+            <small class="muted" style="font-size:11px;">Pay advance via UPI QR &middot; Remaining cash on delivery</small>
+          </div>
+        </label>
+        {% endif %}
+
+        <!-- UPI Payment via QR Code -->
+        {% if site.paymentUpiEnabled %}
+        <label class="payment-card" style="border:1px solid var(--line);padding:14px;border-radius:4px;cursor:pointer;background:#fff;display:flex;align-items:flex-start;gap:10px;">
+          <input type="radio" name="paymentMethod" value="UPI" style="accent-color:var(--gold);margin-top:3px;" />
+          <div>
+            <strong style="display:block;font-size:14px;">📱 UPI Payment</strong>
+            <small class="muted" style="font-size:11px;">GPay, PhonePe, Paytm, BHIM via QR Code</small>
+          </div>
+        </label>
+        {% endif %}
+
+        <!-- Booking Amount Advance Payment -->
+        {% if site.bookingEnabled %}
+        <label class="payment-card" style="border:1px solid var(--line);padding:14px;border-radius:4px;cursor:pointer;background:#fff;display:flex;align-items:flex-start;gap:10px;">
+          <input type="radio" name="paymentMethod" value="BOOKING" style="accent-color:var(--gold);margin-top:3px;" />
+          <div>
+            <strong style="display:block;font-size:14px;">🔖 Advance Booking</strong>
+            <small class="muted" style="font-size:11px;">Pay booking advance via QR, balance on delivery</small>
+          </div>
+        </label>
+        {% endif %}
+
+        <!-- Online Payment Gateway -->
+        {% if site.paymentGatewayEnabled %}
+        <label class="payment-card" style="border:1px solid var(--line);padding:14px;border-radius:4px;cursor:pointer;background:#fff;display:flex;align-items:flex-start;gap:10px;">
+          <input type="radio" name="paymentMethod" value="ONLINE" style="accent-color:var(--gold);margin-top:3px;" />
+          <div>
+            <strong style="display:block;font-size:14px;">💳 Online Gateway</strong>
+            <small class="muted" style="font-size:11px;">Credit / Debit Card / Netbanking</small>
+          </div>
+        </label>
+        {% endif %}
+      </div>
+
+      <!-- ==================================================================
+           UPI QR CODE PAYMENT BOX (Requirement 2.A & 2.D)
+           Replaces 12-digit transaction ID with clean QR scan workflow
+           ================================================================== -->
+      <div id="upi-qr-box" style="display:block;background:#faf8f5;border:1px solid var(--gold);padding:22px;border-radius:6px;margin-bottom:20px;text-align:center;">
+        <div style="display:inline-block;background:rgba(182,138,58,0.14);color:var(--gold-deep);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;padding:3px 12px;border-radius:99px;font-weight:600;margin-bottom:8px;">
+          Official Atelier UPI QR Payment
+        </div>
+        <h4 style="margin:0 0 6px;font-size:16px;" id="qr-box-heading">
+          📱 Scan UPI QR Code to Pay Advance
+        </h4>
+        <p class="muted" style="margin:0 0 14px;font-size:13px;max-width:520px;margin-left:auto;margin-right:auto;">
+          Scan with <strong>Google Pay, PhonePe, Paytm, BHIM, or any UPI app</strong> to pay the required advance amount.
+        </p>
+
+        <!-- QR Code Image -->
+        <div style="display:inline-block;padding:12px;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,0.05);">
+          <img
+            src="{{ site.upiQrImage or '/static/images/default_upi_qr.svg' }}"
+            alt="Official Atelier UPI QR Code"
+            id="checkout-qr-image"
+            style="width:200px;height:200px;max-width:100%;object-fit:contain;display:block;margin:0 auto;"
+          />
+        </div>
+
+        <div style="margin-top:12px;font-size:14px;">
+          Official UPI ID: <strong style="color:var(--gold-deep);background:#fff;padding:3px 10px;border-radius:3px;border:1px solid var(--line);font-family:monospace;font-size:15px;">{{ site.paymentUpiId or 'ashapurajewels@upi' }}</strong>
+        </div>
+
+        <!-- Advance vs Remaining Amount Display (Requirement 2.A & 2.D) -->
+        <div style="margin-top:16px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap;">
+          <div style="background:#fff;border:1px solid var(--line);padding:10px 18px;border-radius:4px;min-width:140px;">
+            <span class="muted" style="font-size:11px;text-transform:uppercase;display:block;letter-spacing:0.06em;">Payable Advance Now</span>
+            <strong id="qr-advance-amount" style="color:var(--gold-deep);font-size:20px;">₹0</strong>
+          </div>
+          <div style="background:#fff;border:1px solid var(--line);padding:10px 18px;border-radius:4px;min-width:140px;">
+            <span class="muted" style="font-size:11px;text-transform:uppercase;display:block;letter-spacing:0.06em;" id="qr-remaining-label">Remaining Balance (COD)</span>
+            <strong id="qr-remaining-amount" style="font-size:20px;color:#1c1c1c;">₹0</strong>
+          </div>
+        </div>
+
+        <p class="muted" style="font-size:11px;margin:14px 0 0;color:#874d00;">
+          🔒 Once submitted, your order will be placed in <strong>Advance Payment Pending</strong> status and verified by our atelier concierge.
+        </p>
+      </div>
+
+      <!-- Error Banner -->
+      <p class="error" id="checkout-error" style="margin: 8px 0; font-size: 14px;"></p>
+
+      <!-- Place Order Submit Button -->
+      <button type="submit" class="btn gold btn-block" style="margin-top:14px;min-height:48px;font-size:13px;">
+        Confirm &amp; Place Order &rarr;
+      </button>
+    </form>
+  </div>
+</div>
+
+<script>
+  // Retail vs Wholesale Toggle Logic (Feature 9)
+  const retailRadio = document.querySelector('input[name="orderTypeChoice"][value="retail"]');
+  const wholesaleRadio = document.querySelector('input[name="orderTypeChoice"][value="wholesale"]');
+  const retailContainer = document.getElementById('retail-checkout-container');
+  const wholesaleContainer = document.getElementById('wholesale-container');
+  const backToRetailBtn = document.getElementById('btn-back-to-retail');
+  const cardRetail = document.getElementById('card-retail');
+  const cardWholesale = document.getElementById('card-wholesale');
+
+  function updateOrderTypeView() {
+    if (wholesaleRadio && wholesaleRadio.checked) {
+      if (retailContainer) retailContainer.style.display = 'none';
+      if (wholesaleContainer) wholesaleContainer.style.display = 'block';
+      if (cardWholesale) { cardWholesale.style.border = '2px solid var(--gold)'; cardWholesale.style.background = '#faf8f5'; }
+      if (cardRetail) { cardRetail.style.border = '1px solid var(--line)'; cardRetail.style.background = '#fff'; }
+    } else {
+      if (retailContainer) retailContainer.style.display = 'block';
+      if (wholesaleContainer) wholesaleContainer.style.display = 'none';
+      if (cardRetail) { cardRetail.style.border = '2px solid var(--gold)'; cardRetail.style.background = '#faf8f5'; }
+      if (cardWholesale) { cardWholesale.style.border = '1px solid var(--line)'; cardWholesale.style.background = '#fff'; }
+    }
+  }
+
+  if (retailRadio) retailRadio.addEventListener('change', updateOrderTypeView);
+  if (wholesaleRadio) wholesaleRadio.addEventListener('change', updateOrderTypeView);
+  if (backToRetailBtn) {
+    backToRetailBtn.addEventListener('click', () => {
+      if (retailRadio) {
+        retailRadio.checked = true;
+        updateOrderTypeView();
+      }
+    });
+  }
+
+  // Payment Method Selection & UPI QR Visibility (Requirements 1 & 2)
+  const paymentCards = document.querySelectorAll('.payment-card');
+  const qrBox = document.getElementById('upi-qr-box');
+  const qrHeading = document.getElementById('qr-box-heading');
+
+  paymentCards.forEach(card => {
+    card.addEventListener('click', () => {
+      paymentCards.forEach(c => {
+        c.style.border = '1px solid var(--line)';
+        c.style.background = '#fff';
+      });
+      card.style.border = '2px solid var(--gold)';
+      card.style.background = '#faf8f5';
+
+      const radio = card.querySelector('input');
+      if (radio) radio.checked = true;
+
+      const val = radio ? radio.value : 'COD';
+      if (qrBox) {
+        if (val === 'ONLINE') {
+          qrBox.style.display = 'none';
+        } else {
+          qrBox.style.display = 'block';
+          if (qrHeading) {
+            if (val === 'COD') {
+              qrHeading.textContent = '💵 Scan UPI QR Code to Pay COD Advance';
+            } else if (val === 'UPI') {
+              qrHeading.textContent = '📱 Scan UPI QR Code to Pay via UPI';
+            } else {
+              qrHeading.textContent = '🔖 Scan UPI QR Code to Pay Advance Booking';
+            }
+          }
+        }
+      }
+
+      // Recalculate shipping & summary breakdown if helper exists
+      if (typeof window.recalcCheckoutSummary === 'function') {
+        window.recalcCheckoutSummary();
+      }
+    });
+  });
+
+  // State selection change triggers live shipping update
+  const stateSelect = document.getElementById('customer-state');
+  if (stateSelect) {
+    stateSelect.addEventListener('change', () => {
+      if (typeof window.recalcCheckoutSummary === 'function') {
+        window.recalcCheckoutSummary();
+      }
+    });
+  }
+</script>
+{% endblock %}

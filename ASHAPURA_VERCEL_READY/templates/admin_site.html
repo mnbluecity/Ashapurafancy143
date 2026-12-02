@@ -1,0 +1,819 @@
+{% extends "admin_base.html" %}
+{% block title %}Edit Website &amp; Settings{% endblock %}
+
+{% block admin %}
+<div class="admin-page-header">
+  <div>
+    <div class="eyebrow">Atelier Desk</div>
+    <h1 class="admin-title">Edit Website &amp; Settings</h1>
+    <p class="muted" style="margin:4px 0 0;font-size:14px;">
+      Manage website logo, shipping rules, booking advance, color theme, payment gateways, wholesale, and admin security.
+    </p>
+  </div>
+  <div class="admin-actions">
+    <a class="btn ghost" href="{{ url_for('home') }}" target="_blank">View Live Store ↗</a>
+  </div>
+</div>
+
+<!-- Quick Navigation Pills -->
+<div class="site-nav-pills">
+  <a href="#store-identity" class="site-pill">Logo &amp; Identity</a>
+  <a href="#shipping-settings" class="site-pill">Shipping &amp; Banner</a>
+  <a href="#state-shipping" class="site-pill" style="border-color:var(--gold);font-weight:500;">State-Wise Shipping (36)</a>
+  <a href="#booking-settings" class="site-pill">Booking Amount</a>
+  <a href="#upi-qr-management" class="site-pill" style="border-color:var(--gold);font-weight:500;">UPI QR Code</a>
+  <a href="#theme-settings" class="site-pill">Color Theme</a>
+  <a href="#payment-settings" class="site-pill">Payment Gateways</a>
+  <a href="#wholesale-settings" class="site-pill">Wholesale Orders</a>
+  <a href="#hero-section" class="site-pill">Hero Banner</a>
+  <a href="#about-section" class="site-pill">About Section</a>
+  <a href="#contact-section" class="site-pill">Contact &amp; Socials</a>
+  <a href="#categories-section" class="site-pill">Categories</a>
+  <a href="#credentials" class="site-pill security-pill">🔒 Admin Security</a>
+</div>
+
+<!-- Main Website Settings Form -->
+<form method="post" action="{{ url_for('admin_site_save') }}" enctype="multipart/form-data" class="admin-form-grid" id="main-settings-form">
+  
+  <!-- ======================================================================
+       1. STORE IDENTITY & LOGO MANAGEMENT (Feature 1)
+       ====================================================================== -->
+  <div class="form-section-box" id="store-identity">
+    <h3 class="form-section-title">1. Website Logo &amp; Brand Identity</h3>
+    
+    <!-- Logo Management Box -->
+    <div style="background:#faf8f5;border:1px solid var(--line);border-radius:4px;padding:20px;margin-bottom:20px;">
+      <h4 style="margin:0 0 10px;font-size:14px;text-transform:uppercase;letter-spacing:0.08em;color:var(--gold);">
+        Website Logo Management
+      </h4>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:20px;align-items:center;">
+        <!-- Current Logo Preview -->
+        <div>
+          <span class="detail-label">Current Active Logo</span>
+          <div style="min-height:70px;background:#fff;border:1px dashed var(--line);border-radius:4px;display:flex;align-items:center;justify-content:center;padding:12px;">
+            {% if form.logo %}
+              <img src="{{ form.logo }}" alt="Website Logo" id="logo-preview-img" style="max-height:56px;max-width:100%;object-fit:contain;" />
+            {% else %}
+              <span class="muted" style="font-size:13px;" id="logo-preview-empty">No image logo uploaded (using store text)</span>
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- Upload & Options -->
+        <div>
+          <div class="form-group" style="margin-bottom:8px;">
+            <label for="logo_file">Upload New Logo (PNG, JPG, WebP)</label>
+            <input type="file" id="logo_file" name="logo_file" accept="image/png, image/jpeg, image/jpg, image/webp" class="admin-file-input" />
+            <small class="muted" style="font-size:11px;">Maintains original aspect ratio. Transparent PNG or WebP recommended.</small>
+          </div>
+          {% if form.logo %}
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#cf1322;cursor:pointer;margin-top:8px;">
+            <input type="checkbox" name="remove_logo" value="1" style="accent-color:#cf1322;" />
+            <span>Remove custom logo &amp; switch back to text branding</span>
+          </label>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row-2">
+      <div class="form-group">
+        <label for="store-name">Store Name</label>
+        <input type="text" id="store-name" name="storeName" value="{{ form.storeName or '' }}" class="admin-input" />
+      </div>
+      <div class="form-group">
+        <label for="store-tagline">Tagline / Sub-heading</label>
+        <input type="text" id="store-tagline" name="tagline" value="{{ form.tagline or '' }}" class="admin-input" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="store-announcement">General Announcement Bar (Shown when Free Shipping promo is disabled)</label>
+      <input
+        type="text"
+        id="store-announcement"
+        name="announcement"
+        value="{{ form.announcement or '' }}"
+        placeholder="e.g. Complimentary insured shipping across India &middot; Bespoke atelier visits by appointment"
+        class="admin-input"
+      />
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       2. SHIPPING RULES & PROMOTIONAL BANNER (Features 2 & 3)
+       ====================================================================== -->
+  <div class="form-section-box" id="shipping-settings">
+    <h3 class="form-section-title">2. Free Shipping Promotional Banner &amp; Delivery Rules</h3>
+    
+    <label class="custom-checkbox-label" style="margin-bottom:18px;">
+      <input type="checkbox" name="freeShippingPromoEnabled" {% if form.freeShippingPromoEnabled %}checked{% endif %} />
+      <span><strong>Enable Free Shipping Promotional Banner</strong> — display prominently at top of website</span>
+    </label>
+
+    <div class="form-group">
+      <label for="free-shipping-text">Promotional Banner Message</label>
+      <input
+        type="text"
+        id="free-shipping-text"
+        name="freeShippingPromoText"
+        value="{{ form.freeShippingPromoText or 'FREE SHIPPING ON ORDERS ABOVE ₹499' }}"
+        class="admin-input"
+      />
+      <small class="muted" style="font-size:11px;">Default: "FREE SHIPPING ON ORDERS ABOVE ₹499"</small>
+    </div>
+
+    <div class="form-row-2">
+      <div class="form-group">
+        <label for="free-shipping-threshold">Free Shipping Order Threshold (₹)</label>
+        <input
+          type="number"
+          id="free-shipping-threshold"
+          name="freeShippingThreshold"
+          value="{{ form.freeShippingThreshold or 499 }}"
+          class="admin-input"
+          required
+        />
+        <small class="muted" style="font-size:11px;">Orders equal to or above this value automatically receive free delivery.</small>
+      </div>
+
+      <div class="form-group">
+        <label for="default-shipping-charge">Standard Shipping Charge for Orders Below Threshold (₹)</label>
+        <input
+          type="number"
+          id="default-shipping-charge"
+          name="defaultShippingCharge"
+          value="{{ form.defaultShippingCharge or 49 }}"
+          class="admin-input"
+          required
+        />
+        <small class="muted" style="font-size:11px;">Applied to prepaid orders below threshold.</small>
+      </div>
+
+      <div class="form-group">
+        <label for="default-cod-shipping-charge">Default COD Shipping Charge (₹)</label>
+        <input
+          type="number"
+          id="default-cod-shipping-charge"
+          name="defaultCodShippingCharge"
+          value="{{ form.defaultCodShippingCharge or 69 }}"
+          class="admin-input"
+          required
+        />
+        <small class="muted" style="font-size:11px;">Applied to Cash on Delivery shipments.</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       STATE-WISE SHIPPING MANAGEMENT (Requirement 1)
+       All 28 Indian States & 8 Union Territories
+       ====================================================================== -->
+  <div class="form-section-box" id="state-shipping">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:12px;">
+      <div>
+        <h3 class="form-section-title" style="margin:0 0 6px;">State-Wise Shipping Management</h3>
+        <p class="muted" style="font-size:13px;margin:0;">
+          Configure delivery charges, COD rates, and free shipping eligibility separately across all 28 Indian States &amp; 8 Union Territories.
+        </p>
+      </div>
+      <div>
+        <input
+          type="text"
+          id="state-search-box"
+          placeholder="Filter state or UT name..."
+          class="admin-input"
+          style="padding:6px 12px;font-size:13px;width:220px;"
+          onkeyup="filterStateRows()"
+        />
+      </div>
+    </div>
+
+    <div style="background:#fff;border:1px solid var(--line);border-radius:4px;overflow:hidden;margin-bottom:16px;">
+      <div class="table-responsive" style="max-height:480px;overflow-y:auto;">
+        <table class="admin-table" id="state-shipping-table">
+          <thead style="position:sticky;top:0;background:#faf8f5;z-index:2;box-shadow:0 1px 2px rgba(0,0,0,0.05);">
+            <tr>
+              <th style="min-width:180px;">State / UT Name</th>
+              <th>Type</th>
+              <th style="width:130px;">Regular Shipping (₹)</th>
+              <th style="width:130px;">COD Shipping (₹)</th>
+              <th style="text-align:center;width:110px;">Free Shipping</th>
+              <th style="text-align:center;width:90px;">Active</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for st in states %}
+            <tr class="state-row" data-name="{{ st.name|lower }} {{ st.code|lower }} {{ st.type|lower }}">
+              <td>
+                <strong>{{ st.name }}</strong>
+                <span class="muted" style="font-size:11px;margin-left:4px;">({{ st.code }})</span>
+              </td>
+              <td>
+                <span class="badge" style="font-size:10px;background:{% if st.type == 'State' %}#f0f5ff;color:#2f54eb{% else %}#f6ffed;color:#389e0d{% endif %};">
+                  {{ st.type }}
+                </span>
+              </td>
+              <td>
+                <div style="display:flex;align-items:center;gap:4px;">
+                  <span style="font-size:13px;color:var(--muted);">₹</span>
+                  <input
+                    type="number"
+                    name="reg_{{ st.code }}"
+                    value="{{ st.regularCharge }}"
+                    class="admin-input"
+                    min="0"
+                    style="padding:4px 8px;font-size:13px;width:90px;"
+                    required
+                  />
+                </div>
+              </td>
+              <td>
+                <div style="display:flex;align-items:center;gap:4px;">
+                  <span style="font-size:13px;color:var(--muted);">₹</span>
+                  <input
+                    type="number"
+                    name="cod_{{ st.code }}"
+                    value="{{ st.codCharge }}"
+                    class="admin-input"
+                    min="0"
+                    style="padding:4px 8px;font-size:13px;width:90px;"
+                    required
+                  />
+                </div>
+              </td>
+              <td style="text-align:center;">
+                <input
+                  type="checkbox"
+                  name="free_{{ st.code }}"
+                  value="1"
+                  {% if st.freeShippingEligible %}checked{% endif %}
+                  style="accent-color:var(--gold);width:16px;height:16px;cursor:pointer;"
+                  title="Enable free shipping above threshold for {{ st.name }}"
+                />
+              </td>
+              <td style="text-align:center;">
+                <input
+                  type="checkbox"
+                  name="en_{{ st.code }}"
+                  value="1"
+                  {% if st.enabled %}checked{% endif %}
+                  style="accent-color:var(--gold);width:16px;height:16px;cursor:pointer;"
+                  title="Enable or disable delivery to {{ st.name }}"
+                />
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+      <small class="muted" style="font-size:12px;">
+        💡 Configured charges automatically apply during checkout based on the customer's selected state/UT.
+      </small>
+      <button type="submit" class="btn gold btn-sm" style="min-height:36px;">
+        Save All State Shipping Charges &rarr;
+      </button>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       3. BOOKING AMOUNT SYSTEM (Feature 4)
+       ====================================================================== -->
+  <div class="form-section-box" id="booking-settings">
+    <h3 class="form-section-title">3. Booking Amount System</h3>
+    <p class="muted" style="font-size:13px;margin:0 0 16px;">
+      Require customers to pay a booking advance now and the remaining balance upon delivery.
+    </p>
+
+    <label class="custom-checkbox-label" style="margin-bottom:18px;">
+      <input type="checkbox" name="bookingEnabled" {% if form.bookingEnabled %}checked{% endif %} />
+      <span><strong>Enable Booking Amount Requirement</strong></span>
+    </label>
+
+    <div class="form-row-2">
+      <div class="form-group">
+        <label for="booking-type">Booking Calculation Method</label>
+        <select id="booking-type" name="bookingType" class="admin-select">
+          <option value="percentage" {% if form.bookingType == 'percentage' %}selected{% endif %}>Percentage of Order Total (%)</option>
+          <option value="fixed" {% if form.bookingType == 'fixed' %}selected{% endif %}>Fixed Amount (₹)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="booking-value">Booking Amount Value</label>
+        <input
+          type="number"
+          step="any"
+          id="booking-value"
+          name="bookingValue"
+          value="{{ form.bookingValue or 10 }}"
+          class="admin-input"
+        />
+        <small class="muted" style="font-size:11px;">e.g. 10 for 10% or 500 for ₹500 fixed advance.</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       4. DYNAMIC WEBSITE COLOR THEME MANAGEMENT (Feature 7)
+       ====================================================================== -->
+  <div class="form-section-box" id="theme-settings">
+    <h3 class="form-section-title">4. Dynamic Website Color Theme Customization</h3>
+    <p class="muted" style="font-size:13px;margin:0 0 16px;">
+      Customize the website color palette. Changes are saved in the database and applied dynamically across all customer pages.
+    </p>
+
+    <!-- Theme Color Pickers Grid -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:16px;background:#faf8f5;border:1px solid var(--line);border-radius:4px;padding:20px;margin-bottom:20px;">
+      <div class="form-group">
+        <label for="theme_primary">Primary Brand Color</label>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <input type="color" id="theme_primary" name="theme_primary" value="{{ form.theme_primary or '#8a7348' }}" class="admin-color-picker" />
+          <input type="text" id="theme_primary_text" value="{{ form.theme_primary or '#8a7348' }}" class="admin-input" style="padding:6px 10px;font-size:13px;" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="theme_secondary">Secondary Accent Color</label>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <input type="color" id="theme_secondary" name="theme_secondary" value="{{ form.theme_secondary or '#6e5b38' }}" class="admin-color-picker" />
+          <input type="text" id="theme_secondary_text" value="{{ form.theme_secondary or '#6e5b38' }}" class="admin-input" style="padding:6px 10px;font-size:13px;" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="theme_header_bg">Header Background</label>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <input type="color" id="theme_header_bg" name="theme_header_bg" value="{{ form.theme_header_bg or '#f7f6f3' }}" class="admin-color-picker" />
+          <input type="text" id="theme_header_bg_text" value="{{ form.theme_header_bg or '#f7f6f3' }}" class="admin-input" style="padding:6px 10px;font-size:13px;" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="theme_footer_bg">Footer Background</label>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <input type="color" id="theme_footer_bg" name="theme_footer_bg" value="{{ form.theme_footer_bg or '#f7f6f3' }}" class="admin-color-picker" />
+          <input type="text" id="theme_footer_bg_text" value="{{ form.theme_footer_bg or '#f7f6f3' }}" class="admin-input" style="padding:6px 10px;font-size:13px;" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="theme_btn_bg">Button Background</label>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <input type="color" id="theme_btn_bg" name="theme_btn_bg" value="{{ form.theme_btn_bg or '#1c1c1c' }}" class="admin-color-picker" />
+          <input type="text" id="theme_btn_bg_text" value="{{ form.theme_btn_bg or '#1c1c1c' }}" class="admin-input" style="padding:6px 10px;font-size:13px;" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="theme_btn_text">Button Text Color</label>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <input type="color" id="theme_btn_text" name="theme_btn_text" value="{{ form.theme_btn_text or '#ffffff' }}" class="admin-color-picker" />
+          <input type="text" id="theme_btn_text_text" value="{{ form.theme_btn_text or '#ffffff' }}" class="admin-input" style="padding:6px 10px;font-size:13px;" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="theme_text">Body Text Color</label>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <input type="color" id="theme_text" name="theme_text" value="{{ form.theme_text or '#1c1c1c' }}" class="admin-color-picker" />
+          <input type="text" id="theme_text_text" value="{{ form.theme_text or '#1c1c1c' }}" class="admin-input" style="padding:6px 10px;font-size:13px;" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="theme_bg">Website Background Color</label>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <input type="color" id="theme_bg" name="theme_bg" value="{{ form.theme_bg or '#f7f6f3' }}" class="admin-color-picker" />
+          <input type="text" id="theme_bg_text" value="{{ form.theme_bg or '#f7f6f3' }}" class="admin-input" style="padding:6px 10px;font-size:13px;" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Theme Preview Box -->
+    <div style="border:1px solid var(--line);border-radius:4px;padding:20px;margin-bottom:20px;" id="theme-live-preview-box">
+      <h4 style="margin:0 0 10px;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);">
+        Interactive Theme Live Preview
+      </h4>
+      <div id="preview-mockup" style="padding:20px;border-radius:4px;border:1px solid #ddd;">
+        <div id="preview-header" style="padding:10px 16px;border-bottom:1px solid #ccc;display:flex;justify-content:space-between;align-items:center;">
+          <strong id="preview-brand" style="font-size:16px;">Ashapura Jewels</strong>
+          <span style="font-size:12px;">Shop &middot; Collections</span>
+        </div>
+        <div style="padding:16px 0;">
+          <h3 id="preview-heading" style="margin:0 0 8px;">Handcrafted Heritage Gold</h3>
+          <p id="preview-body" style="margin:0 0 12px;font-size:13px;">Experience bespoke Indian jewellery handcrafted by generational karigars.</p>
+          <button type="button" id="preview-btn" style="padding:8px 16px;font-size:12px;border:none;border-radius:2px;cursor:default;">Sample Button</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       5. PAYMENT METHODS MANAGEMENT (Feature 8)
+       ====================================================================== -->
+  <div class="form-section-box" id="payment-settings">
+    <h3 class="form-section-title">5. Payment Method Configuration</h3>
+    
+    <label class="custom-checkbox-label" style="margin-bottom:14px;">
+      <input type="checkbox" name="paymentCodEnabled" {% if form.paymentCodEnabled %}checked{% endif %} />
+      <span><strong>Enable Cash on Delivery (COD)</strong></span>
+    </label>
+
+    <label class="custom-checkbox-label" style="margin-bottom:14px;">
+      <input type="checkbox" name="paymentUpiEnabled" {% if form.paymentUpiEnabled %}checked{% endif %} />
+      <span><strong>Enable UPI Payment (GPay, PhonePe, Paytm, QR)</strong></span>
+    </label>
+
+    <div class="form-group" style="margin-left:28px;margin-bottom:20px;">
+      <label for="payment-upi-id">Official Atelier UPI ID</label>
+      <input
+        type="text"
+        id="payment-upi-id"
+        name="paymentUpiId"
+        value="{{ form.paymentUpiId or 'ashapurajewels@upi' }}"
+        placeholder="e.g. ashapurajewels@okhdfcbank"
+        class="admin-input"
+      />
+      <small class="muted" style="font-size:11px;">Displayed to customers selecting UPI payment during checkout.</small>
+    </div>
+
+    <!-- ==================================================================
+         UPI QR CODE MANAGEMENT (Requirement 2.B)
+         Upload, preview, replace, and remove UPI QR Code
+         ================================================================== -->
+    <div style="background:#faf8f5;border:1px solid var(--line);border-radius:4px;padding:20px;margin:16px 0 20px 28px;" id="upi-qr-management">
+      <h4 style="margin:0 0 10px;font-size:14px;text-transform:uppercase;letter-spacing:0.08em;color:var(--gold);">
+        UPI QR Code Management
+      </h4>
+      <p class="muted" style="font-size:13px;margin:0 0 16px;">
+        Upload your official merchant UPI QR code (Google Pay, PhonePe, Paytm, BHIM, Bank). Customers scan this QR during checkout for advance payments.
+      </p>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:20px;align-items:center;">
+        <!-- Current QR Preview -->
+        <div>
+          <span class="detail-label">Current Active UPI QR Code</span>
+          <div style="min-height:160px;background:#fff;border:1px dashed var(--line);border-radius:6px;display:flex;align-items:center;justify-content:center;padding:12px;">
+            <img
+              src="{{ form.upiQrImage or '/static/images/default_upi_qr.svg' }}"
+              alt="UPI QR Code Preview"
+              id="upi-qr-preview-img"
+              style="max-height:160px;max-width:100%;object-fit:contain;"
+            />
+          </div>
+        </div>
+
+        <!-- Upload & Options -->
+        <div>
+          <div class="form-group" style="margin-bottom:8px;">
+            <label for="upi_qr_file">Upload New UPI QR Code (PNG, JPG, WebP)</label>
+            <input
+              type="file"
+              id="upi_qr_file"
+              name="upi_qr_file"
+              accept="image/png, image/jpeg, image/jpg, image/webp"
+              class="admin-file-input"
+            />
+            <small class="muted" style="font-size:11px;">Maintains aspect ratio. Supports any standard UPI merchant QR code.</small>
+          </div>
+
+          {% if form.upiQrImage and form.upiQrImage != '/static/images/default_upi_qr.svg' %}
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#cf1322;cursor:pointer;margin-top:10px;">
+            <input type="checkbox" name="remove_upi_qr" value="1" style="accent-color:#cf1322;" />
+            <span>Remove custom QR image &amp; revert to default UPI code</span>
+          </label>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <label class="custom-checkbox-label" style="margin-bottom:14px;">
+      <input type="checkbox" name="paymentGatewayEnabled" {% if form.paymentGatewayEnabled %}checked{% endif %} />
+      <span><strong>Enable Online Payment Gateway (Razorpay)</strong></span>
+    </label>
+
+    <div class="form-row-2" style="margin-left:28px;">
+      <div class="form-group">
+        <label for="payment-gateway-name">Gateway Name</label>
+        <input type="text" id="payment-gateway-name" name="paymentGatewayName" value="{{ form.paymentGatewayName or 'Razorpay' }}" class="admin-input" />
+      </div>
+      <div class="form-group">
+        <label for="payment-gateway-key">Gateway Key ID</label>
+        <input type="text" id="payment-gateway-key" name="paymentGatewayKey" value="{{ form.paymentGatewayKey or '' }}" placeholder="rzp_live_..." class="admin-input" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       6. WHOLESALE ORDER MANAGEMENT (Feature 9)
+       ====================================================================== -->
+  <div class="form-section-box" id="wholesale-settings">
+    <h3 class="form-section-title">6. Wholesale Order Management</h3>
+    <p class="muted" style="font-size:13px;margin:0 0 16px;">
+      Configure the wholesale order flow and dedicated enquiry information block.
+    </p>
+
+    <label class="custom-checkbox-label" style="margin-bottom:18px;">
+      <input type="checkbox" name="wholesaleEnabled" {% if form.wholesaleEnabled %}checked{% endif %} />
+      <span><strong>Enable Wholesale Order Selection at Checkout</strong></span>
+    </label>
+
+    <div class="form-group">
+      <label for="wholesale-heading">Wholesale Block Heading</label>
+      <input
+        type="text"
+        id="wholesale-heading"
+        name="wholesaleHeading"
+        value="{{ form.wholesaleHeading or 'Interested in placing a Wholesale Order?' }}"
+        class="admin-input"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="wholesale-message">Wholesale Information Message</label>
+      <textarea id="wholesale-message" name="wholesaleMessage" rows="3" class="admin-textarea">{{ form.wholesaleMessage or 'Thank you for your interest in wholesale purchasing! For wholesale pricing, bulk orders and special offers, please contact us directly using the contact numbers below.' }}</textarea>
+    </div>
+
+    <div class="form-row-3">
+      <div class="form-group">
+        <label for="wholesale-phone1">Wholesale Contact Number 1</label>
+        <input type="text" id="wholesale-phone1" name="wholesalePhone1" value="{{ form.wholesalePhone1 or '+91 98765 43210' }}" class="admin-input" />
+      </div>
+      <div class="form-group">
+        <label for="wholesale-phone2">Wholesale Contact Number 2</label>
+        <input type="text" id="wholesale-phone2" name="wholesalePhone2" value="{{ form.wholesalePhone2 or '+91 98765 43211' }}" class="admin-input" />
+      </div>
+      <div class="form-group">
+        <label for="wholesale-whatsapp">Wholesale WhatsApp Number</label>
+        <input type="text" id="wholesale-whatsapp" name="wholesaleWhatsapp" value="{{ form.wholesaleWhatsapp or '919876543210' }}" class="admin-input" />
+      </div>
+    </div>
+
+    <div class="form-row-3">
+      <div class="form-group">
+        <label for="ws-btn-wa">WhatsApp Button Text</label>
+        <input type="text" id="ws-btn-wa" name="wholesaleBtnWhatsapp" value="{{ form.wholesaleBtnWhatsapp or 'Contact on WhatsApp' }}" class="admin-input" />
+      </div>
+      <div class="form-group">
+        <label for="ws-btn-call">Call Now Button Text</label>
+        <input type="text" id="ws-btn-call" name="wholesaleBtnCall" value="{{ form.wholesaleBtnCall or 'Call Now' }}" class="admin-input" />
+      </div>
+      <div class="form-group">
+        <label for="ws-btn-back">Back to Order Button Text</label>
+        <input type="text" id="ws-btn-back" name="wholesaleBtnBack" value="{{ form.wholesaleBtnBack or 'Back to Order' }}" class="admin-input" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       7. HERO BANNER (Home Page)
+       ====================================================================== -->
+  <div class="form-section-box" id="hero-section">
+    <h3 class="form-section-title">7. Hero Banner (Home Page)</h3>
+    <div class="form-group">
+      <label for="hero-title">Hero Title</label>
+      <input type="text" id="hero-title" name="heroTitle" value="{{ form.heroTitle or '' }}" class="admin-input" />
+    </div>
+
+    <div class="form-group">
+      <label for="hero-subtitle">Hero Subtitle</label>
+      <textarea id="hero-subtitle" name="heroSubtitle" rows="3" class="admin-textarea">{{ form.heroSubtitle or '' }}</textarea>
+    </div>
+
+    <div class="form-row-2">
+      <div class="form-group">
+        <label for="hero-cta">Hero Button Label</label>
+        <input type="text" id="hero-cta" name="heroCta" value="{{ form.heroCta or 'Browse collections' }}" class="admin-input" />
+      </div>
+      <div class="form-group">
+        <label for="hero-image-url">Hero Image URL</label>
+        <input type="text" id="hero-image-url" name="heroImage" value="{{ form.heroImage or '' }}" class="admin-input" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="hero-image-file">Upload New Hero Image from Device</label>
+      <input type="file" id="hero-image-file" name="heroImage_file" accept="image/*" class="admin-file-input" />
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       8. FEATURED & ABOUT THE HOUSE
+       ====================================================================== -->
+  <div class="form-section-box" id="about-section">
+    <h3 class="form-section-title">8. Curated Section &amp; About The House</h3>
+    <div class="form-row-2">
+      <div class="form-group">
+        <label for="featured-title">Featured Section Title</label>
+        <input type="text" id="featured-title" name="featuredTitle" value="{{ form.featuredTitle or '' }}" class="admin-input" />
+      </div>
+      <div class="form-group">
+        <label for="about-title">About Section Title</label>
+        <input type="text" id="about-title" name="aboutTitle" value="{{ form.aboutTitle or '' }}" class="admin-input" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="featured-subtitle">Featured Subtitle</label>
+      <textarea id="featured-subtitle" name="featuredSubtitle" rows="2" class="admin-textarea">{{ form.featuredSubtitle or '' }}</textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="about-story">About The House Story</label>
+      <textarea id="about-story" name="aboutText" rows="4" class="admin-textarea">{{ form.aboutText or '' }}</textarea>
+    </div>
+
+    <div class="form-row-2">
+      <div class="form-group">
+        <label for="about-image-url">About Image URL</label>
+        <input type="text" id="about-image-url" name="aboutImage" value="{{ form.aboutImage or '' }}" class="admin-input" />
+      </div>
+      <div class="form-group">
+        <label for="about-image-file">Upload New About Image</label>
+        <input type="file" id="about-image-file" name="aboutImage_file" accept="image/*" class="admin-file-input" />
+      </div>
+    </div>
+
+    <h4 style="margin:20px 0 10px;font-size:13px;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);">Highlight Stats</h4>
+    <div class="form-row-3">
+      <div class="form-group">
+        <label for="stat1-val">Stat 1 Value</label>
+        <input type="text" id="stat1-val" name="aboutStat1Value" value="{{ form.aboutStat1Value or '' }}" placeholder="1987" class="admin-input" />
+        <label for="stat1-lbl" style="margin-top:6px;">Stat 1 Label</label>
+        <input type="text" id="stat1-lbl" name="aboutStat1Label" value="{{ form.aboutStat1Label or '' }}" placeholder="Founded" class="admin-input" />
+      </div>
+      <div class="form-group">
+        <label for="stat2-val">Stat 2 Value</label>
+        <input type="text" id="stat2-val" name="aboutStat2Value" value="{{ form.aboutStat2Value or '' }}" placeholder="22K" class="admin-input" />
+        <label for="stat2-lbl" style="margin-top:6px;">Stat 2 Label</label>
+        <input type="text" id="stat2-lbl" name="aboutStat2Label" value="{{ form.aboutStat2Label or '' }}" placeholder="Hallmarked Gold" class="admin-input" />
+      </div>
+      <div class="form-group">
+        <label for="stat3-val">Stat 3 Value</label>
+        <input type="text" id="stat3-val" name="aboutStat3Value" value="{{ form.aboutStat3Value or '' }}" placeholder="100%" class="admin-input" />
+        <label for="stat3-lbl" style="margin-top:6px;">Stat 3 Label</label>
+        <input type="text" id="stat3-lbl" name="aboutStat3Label" value="{{ form.aboutStat3Label or '' }}" placeholder="Handcrafted" class="admin-input" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       9. CONTACT & SOCIALS
+       ====================================================================== -->
+  <div class="form-section-box" id="contact-section">
+    <h3 class="form-section-title">9. Contact, Address &amp; Social Links</h3>
+    <div class="form-group">
+      <label for="contact-intro">Contact Intro Paragraph</label>
+      <textarea id="contact-intro" name="contactIntro" rows="2" class="admin-textarea">{{ form.contactIntro or '' }}</textarea>
+    </div>
+
+    <div class="form-row-2">
+      <div class="form-group">
+        <label for="contact-phone">Phone / Calling Number</label>
+        <input type="text" id="contact-phone" name="phone" value="{{ form.phone or '' }}" placeholder="+91 98200 12345" class="admin-input" />
+      </div>
+      <div class="form-group">
+        <label for="contact-whatsapp">WhatsApp Calling Number (no +)</label>
+        <input type="text" id="contact-whatsapp" name="whatsapp" value="{{ form.whatsapp or '' }}" placeholder="919820012345" class="admin-input" />
+      </div>
+    </div>
+
+    <div class="form-row-2">
+      <div class="form-group">
+        <label for="contact-email">Customer Care Email</label>
+        <input type="email" id="contact-email" name="email" value="{{ form.email or '' }}" placeholder="concierge@ashapurajewels.com" class="admin-input" />
+      </div>
+      <div class="form-group">
+        <label for="contact-instagram">Instagram Profile URL</label>
+        <input type="text" id="contact-instagram" name="instagram" value="{{ form.instagram or '' }}" placeholder="https://instagram.com/ashapurajewels" class="admin-input" />
+      </div>
+    </div>
+
+    <div class="form-row-2">
+      <div class="form-group">
+        <label for="contact-address">Atelier Physical Address</label>
+        <input type="text" id="contact-address" name="address" value="{{ form.address or '' }}" class="admin-input" />
+      </div>
+      <div class="form-group">
+        <label for="contact-hours">Visiting Hours</label>
+        <input type="text" id="contact-hours" name="hours" value="{{ form.hours or '' }}" placeholder="Monday – Saturday, 11am – 8pm" class="admin-input" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="footer-note">Footer Note / Copyright</label>
+      <input type="text" id="footer-note" name="footerNote" value="{{ form.footerNote or '' }}" class="admin-input" />
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       10. SHOP CATEGORIES
+       ====================================================================== -->
+  <div class="form-section-box" id="categories-section">
+    <h3 class="form-section-title">10. Shop Categories</h3>
+    <div class="categories-list">
+      {% for c in form.categories %}
+      <div class="category-edit-row">
+        <div class="form-group" style="flex:1;">
+          <label>Category ID (slug)</label>
+          <input type="text" name="cat_id" value="{{ c.id }}" class="admin-input" required />
+        </div>
+        <div class="form-group" style="flex:2;">
+          <label>Display Name</label>
+          <input type="text" name="cat_name" value="{{ c.name }}" class="admin-input" required />
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="new-category-box" style="margin-top:16px;">
+      <h4 style="margin:0 0 8px;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);">+ Add New Category</h4>
+      <div class="category-edit-row">
+        <div class="form-group" style="flex:1;">
+          <input type="text" name="cat_id" placeholder="e.g. anklets" class="admin-input" />
+        </div>
+        <div class="form-group" style="flex:2;">
+          <input type="text" name="cat_name" placeholder="e.g. Royal Anklets & Payal" class="admin-input" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Save Settings Buttons -->
+  <div class="form-actions-bar" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+    <button type="submit" class="btn gold" style="min-height:48px;padding:12px 32px;font-size:13px;">
+      💾 Save All Website &amp; Admin Changes
+    </button>
+  </div>
+</form>
+
+<!-- Reset Theme Separate Form -->
+<form method="post" action="{{ url_for('admin_theme_reset') }}" id="theme-reset-form" style="margin-top:12px;">
+  <button type="submit" class="btn ghost btn-sm" onclick="return confirm('Reset all colors to default atelier palette?');">
+    ↺ Reset Theme Colors to Default
+  </button>
+</form>
+
+<!-- ======================================================================
+     11. ADMIN SECURITY (short link — password is changed on its own page)
+     ====================================================================== -->
+<div class="admin-security-card" id="credentials" style="margin-top:36px;">
+  <div class="security-card-header">
+    <div class="security-badge">🔒 Security</div>
+    <h2 style="margin:8px 0 4px;font-size:24px;">Admin password</h2>
+    <p class="muted" style="margin:0 0 16px;font-size:13px;">
+      Change the login password on a dedicated page — current password, new password, confirm.
+    </p>
+    <a class="btn gold" href="{{ url_for('admin_password_page') }}">Change password</a>
+  </div>
+</div>
+
+<script>
+  // Live Theme Preview Updates
+  const themeInputs = {
+    primary: document.getElementById('theme_primary'),
+    secondary: document.getElementById('theme_secondary'),
+    headerBg: document.getElementById('theme_header_bg'),
+    btnBg: document.getElementById('theme_btn_bg'),
+    btnText: document.getElementById('theme_btn_text'),
+    text: document.getElementById('theme_text'),
+    bg: document.getElementById('theme_bg'),
+  };
+
+  function updateLivePreview() {
+    const mock = document.getElementById('preview-mockup');
+    const header = document.getElementById('preview-header');
+    const heading = document.getElementById('preview-heading');
+    const body = document.getElementById('preview-body');
+    const btn = document.getElementById('preview-btn');
+
+    if (mock && themeInputs.bg) mock.style.backgroundColor = themeInputs.bg.value;
+    if (header && themeInputs.headerBg) header.style.backgroundColor = themeInputs.headerBg.value;
+    if (heading && themeInputs.primary) heading.style.color = themeInputs.primary.value;
+    if (body && themeInputs.text) body.style.color = themeInputs.text.value;
+    if (btn) {
+      if (themeInputs.btnBg) btn.style.backgroundColor = themeInputs.btnBg.value;
+      if (themeInputs.btnText) btn.style.color = themeInputs.btnText.value;
+    }
+  }
+
+  Object.values(themeInputs).forEach(inp => {
+    if (inp) inp.addEventListener('input', updateLivePreview);
+  });
+  updateLivePreview();
+
+  // State-wise shipping table filter
+  function filterStateRows() {
+    const q = (document.getElementById('state-search-box')?.value || '').toLowerCase().trim();
+    const rows = document.querySelectorAll('.state-row');
+    rows.forEach(r => {
+      const name = r.dataset.name || '';
+      r.style.display = (!q || name.includes(q)) ? '' : 'none';
+    });
+  }
+</script>
+{% endblock %}

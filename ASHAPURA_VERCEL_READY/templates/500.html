@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+<!-- ==========================================================================
+     PAGE: 500 SERVER ERROR (500.html)
+     Description: Secure, graceful production error page.
+     ========================================================================== -->
+
+{% block title %}Server Error · {{ site.storeName or "Ashapura Jewels" }}{% endblock %}
+
+{% block content %}
+<div class="page" style="text-align:center;padding:72px 16px;max-width:560px;margin:0 auto;">
+  <div class="eyebrow" style="color:#cf1322;">Atelier Notice</div>
+  <h1 style="font-size:clamp(28px, 4vw, 40px);margin:12px 0 16px;">We Encountered an Error</h1>
+  <p class="muted" style="margin-bottom:28px;line-height:1.6;">
+    An unexpected error occurred while processing your request. Our atelier desk has logged this incident and our technical team has been notified.
+  </p>
+  <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+    <a class="btn gold" href="{{ url_for('home') }}">Return to Homepage &rarr;</a>
+    <a class="btn ghost" href="{{ url_for('contact') }}">Contact Concierge</a>
+  </div>
+</div>
+{% endblock %}

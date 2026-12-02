@@ -1,0 +1,212 @@
+{% extends "admin_base.html" %}
+{% block title %}{% if is_new %}Add New Piece{% else %}Edit Piece{% endif %}{% endblock %}
+
+{% block admin %}
+<div class="breadcrumb-bar">
+  <a href="{{ url_for('admin_products') }}" class="breadcrumb-link">&larr; Back to Catalogue</a>
+</div>
+
+<div class="admin-page-header">
+  <div>
+    <div class="eyebrow">Catalogue Editor</div>
+    <h1 class="admin-title">{% if is_new %}Add New Piece{% else %}Edit Piece: {{ product.name }}{% endif %}</h1>
+  </div>
+</div>
+
+<div class="form-container-card">
+  <form method="post" enctype="multipart/form-data" class="admin-form-grid">
+    <!-- Image Preview & Upload Section -->
+    <div class="form-section-box">
+      <h3 class="form-section-title">Piece Photography</h3>
+      <div class="image-uploader-grid">
+        <div class="preview-box">
+          <img
+            id="preview-img"
+            src="{{ product.image or '' }}"
+            alt="Preview"
+            style="{% if not product.image %}display:none;{% endif %}"
+          />
+          <div id="no-preview-placeholder" class="preview-placeholder" style="{% if product.image %}display:none;{% endif %}">
+            <span>📷 No image yet</span>
+            <small>Upload a photo or enter a URL</small>
+          </div>
+        </div>
+        <div class="uploader-inputs">
+          <div class="form-group">
+            <label for="image-file">Upload from Device / Mobile</label>
+            <input type="file" id="image-file" name="image_file" accept="image/*" class="admin-file-input" />
+            <span class="muted" style="font-size:11px;">Supports JPG, PNG, WEBP from your phone camera or storage.</span>
+          </div>
+          <div class="form-group" style="margin-top:12px;">
+            <label for="image-url">Or Image URL</label>
+            <input
+              type="text"
+              id="image-url"
+              name="image"
+              value="{{ product.image or '' }}"
+              placeholder="https://images.unsplash.com/..."
+              class="admin-input"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Piece Basic Details -->
+    <div class="form-section-box">
+      <h3 class="form-section-title">General Information</h3>
+      <div class="form-group">
+        <label for="product-name">Piece Name <span class="req">*</span></label>
+        <input
+          type="text"
+          id="product-name"
+          name="name"
+          value="{{ product.name }}"
+          placeholder="e.g. Kundan Meenakari Choker"
+          required
+          class="admin-input"
+        />
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-group">
+          <label for="product-price">Selling Price (₹) <span class="req">*</span></label>
+          <input
+            type="number"
+            id="product-price"
+            name="price"
+            value="{{ product.price }}"
+            placeholder="e.g. 45000"
+            required
+            class="admin-input"
+          />
+        </div>
+        <div class="form-group">
+          <label for="product-compare">Compare / Original Price (₹)</label>
+          <input
+            type="number"
+            id="product-compare"
+            name="comparePrice"
+            value="{{ product.comparePrice or 0 }}"
+            placeholder="e.g. 52000 (optional)"
+            class="admin-input"
+          />
+          <span class="muted" style="font-size:11px;">Shown crossed out if higher than price.</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="product-category">Category <span class="req">*</span></label>
+        <select id="product-category" name="category" class="admin-select">
+          {% for c in site.categories %}
+            <option value="{{ c.id }}" {% if product.category == c.id %}selected{% endif %}>
+              {{ c.name }} ({{ c.id }})
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="product-desc">Description &amp; Story</label>
+        <textarea
+          id="product-desc"
+          name="description"
+          rows="4"
+          placeholder="Craftsmanship details, inspiration, gemstones, and styling..."
+          class="admin-textarea"
+        >{{ product.description or '' }}</textarea>
+      </div>
+    </div>
+
+    <!-- Specifications -->
+    <div class="form-section-box">
+      <h3 class="form-section-title">Jewellery Specifications</h3>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label for="product-material">Material / Purity</label>
+          <input
+            type="text"
+            id="product-material"
+            name="material"
+            value="{{ product.material or '' }}"
+            placeholder="e.g. 22K Hallmarked Gold, Uncut Polki"
+            class="admin-input"
+          />
+        </div>
+        <div class="form-group">
+          <label for="product-weight">Gross Weight</label>
+          <input
+            type="text"
+            id="product-weight"
+            name="weight"
+            value="{{ product.weight or '' }}"
+            placeholder="e.g. 38.5 grams"
+            class="admin-input"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- Availability & Flags -->
+    <div class="form-section-box">
+      <h3 class="form-section-title">Store Display &amp; Stock</h3>
+      <div class="checkbox-group">
+        <label class="custom-checkbox-label">
+          <input type="checkbox" name="inStock" {% if product.inStock %}checked{% endif %} />
+          <span><strong>In Stock</strong> — available for customers to order</span>
+        </label>
+        <label class="custom-checkbox-label">
+          <input type="checkbox" name="featured" {% if product.featured %}checked{% endif %} />
+          <span><strong>Featured on Home Page</strong> — display in the curated home collection</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="form-actions-bar">
+      <button type="submit" class="btn gold">Save Piece</button>
+      <a class="btn ghost" href="{{ url_for('admin_products') }}">Cancel</a>
+    </div>
+  </form>
+</div>
+
+<script>
+  // Live image preview
+  const fileInput = document.getElementById('image-file');
+  const urlInput = document.getElementById('image-url');
+  const previewImg = document.getElementById('preview-img');
+  const placeholder = document.getElementById('no-preview-placeholder');
+
+  function showImage(src) {
+    if (src) {
+      previewImg.src = src;
+      previewImg.style.display = 'block';
+      placeholder.style.display = 'none';
+    } else {
+      previewImg.style.display = 'none';
+      placeholder.style.display = 'flex';
+    }
+  }
+
+  if (fileInput) {
+    fileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = (event) => showImage(event.target.result);
+        reader.readAsDataURL(file);
+      }
+    });
+  }
+
+  if (urlInput) {
+    urlInput.addEventListener('input', (e) => {
+      if (e.target.value.trim()) {
+        showImage(e.target.value.trim());
+      } else if (!fileInput.files.length) {
+        showImage('');
+      }
+    });
+  }
+</script>
+{% endblock %}

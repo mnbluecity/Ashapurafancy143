@@ -1,0 +1,106 @@
+{% extends "admin_base.html" %}
+{% block title %}Advance Payment Verification{% endblock %}
+
+{% block admin %}
+<div class="admin-page-header">
+  <div>
+    <div class="eyebrow">Payment Security</div>
+    <h1 class="admin-title">Advance Payment Verification</h1>
+    <p class="muted" style="margin:4px 0 0;font-size:14px;">
+      Verify customer advance payments received through the official UPI QR code before confirming orders.
+    </p>
+  </div>
+  <div class="admin-actions">
+    <a class="btn ghost btn-sm" href="{{ url_for('admin_orders') }}">&larr; All Orders</a>
+  </div>
+</div>
+
+<div class="admin-section-box">
+  {% if orders %}
+    <div class="table-responsive">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Order Ref</th>
+            <th>Customer &amp; Contact</th>
+            <th>Delivery State</th>
+            <th>Payment Method</th>
+            <th>Required Advance</th>
+            <th>Total Amount</th>
+            <th>Verification Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for o in orders %}
+          <tr>
+            <td>
+              <a href="{{ url_for('admin_order_detail', oid=o.id) }}" class="order-ref-link">
+                <strong>{{ o.id }}</strong>
+              </a>
+              <div class="muted small-date">{{ o.createdAt.replace('T', ' ') if o.createdAt else '' }}</div>
+              <span class="badge pending" style="font-size:10px;margin-top:4px;">Advance Pending</span>
+            </td>
+            <td>
+              <div class="customer-name"><strong>{{ o.customer.name }}</strong></div>
+              <a href="tel:{{ o.customer.phone }}" class="muted small-phone">📞 {{ o.customer.phone }}</a>
+              {% if o.customer.whatsapp %}
+                {% set clean_wa = o.customer.whatsapp|replace(' ', '')|replace('-', '')|replace('+', '') %}
+                <div style="margin-top:2px;">
+                  <a href="https://wa.me/{{ clean_wa }}?text=Hello%20{{ o.customer.name|urlencode }},%20this%20is%20Ashapura%20Jewels%20verifying%20your%20advance%20payment%20for%20Order%20{{ o.id }}." target="_blank" class="small-phone" style="color:#25d366;font-weight:600;">
+                    💬 Chat on WhatsApp &rarr;
+                  </a>
+                </div>
+              {% endif %}
+            </td>
+            <td>
+              <strong>{{ o.customer.state or o.customer.city or 'India' }}</strong>
+              <div class="muted" style="font-size:11px;">{{ o.customer.city }}{% if o.customer.pincode %} - {{ o.customer.pincode }}{% endif %}</div>
+            </td>
+            <td>
+              <span style="font-weight:600;">{{ o.paymentMethod or 'COD' }}</span>
+              <div class="muted small-phone">via UPI QR Code</div>
+            </td>
+            <td>
+              <strong style="color:var(--gold-deep);font-size:16px;">
+                {{ inr(o.advanceRequired or o.bookingAmount or 0) }}
+              </strong>
+            </td>
+            <td>
+              <strong>{{ inr(o.total) }}</strong>
+            </td>
+            <td>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <form method="post" action="{{ url_for('admin_order_verify_payment', oid=o.id) }}" style="display:inline;">
+                  <input type="hidden" name="action" value="verify" />
+                  <button type="submit" class="btn gold btn-sm" style="padding:6px 12px;font-size:12px;" onclick="return confirm('Confirm receipt of advance payment for order {{ o.id }}?');">
+                    ✓ Verify &amp; Confirm
+                  </button>
+                </form>
+                <form method="post" action="{{ url_for('admin_order_verify_payment', oid=o.id) }}" style="display:inline;">
+                  <input type="hidden" name="action" value="reject" />
+                  <button type="submit" class="btn ghost btn-sm" style="padding:6px 12px;font-size:12px;color:#cf1322;border-color:#ffa39e;" onclick="return confirm('Reject payment for order {{ o.id }}?');">
+                    ✗ Reject
+                  </button>
+                </form>
+                <a href="{{ url_for('admin_order_detail', oid=o.id) }}" class="btn ghost btn-sm" style="padding:6px 10px;font-size:12px;">
+                  View &rarr;
+                </a>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div style="text-align:center;padding:56px 16px;">
+      <div style="font-size:42px;margin-bottom:12px;">🛡️</div>
+      <h3 style="font-size:20px;margin:0 0 8px;">All Advance Payments Verified</h3>
+      <p class="muted" style="max-width:440px;margin:0 auto 20px;font-size:14px;">
+        There are currently no orders waiting for advance payment verification. New orders placed via UPI QR or COD advance will appear here.
+      </p>
+      <a href="{{ url_for('admin_orders') }}" class="btn ghost btn-sm">View All Orders &rarr;</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+
+<!-- ==========================================================================
+     PAGE: HOME / INDEX (home.html)
+     Description: The main landing page of Ashapura Jewels.
+     You can easily edit headings, paragraphs, buttons, and sections below.
+     ========================================================================== -->
+
+{% block title %}{{ site.storeName or "Ashapura Jewels" }} · Fine Handcrafted Jewellery{% endblock %}
+
+{% block content %}
+<!-- ==========================================================================
+     1. HERO BANNER SECTION (Feature 1: Dedicated Homepage Logo Placement)
+     Edit the hero headline, subtitle, buttons, and hero image here.
+     ========================================================================== -->
+<section class="hero">
+  <div class="hero-copy">
+    <!-- Dedicated Homepage Logo Placement Area (Feature 1) -->
+    {% if site.logo %}
+    <div class="home-brand-logo-area" style="margin-bottom:18px;">
+      <img src="{{ site.logo }}" alt="{{ site.storeName }}" class="home-hero-logo" style="max-height:64px;width:auto;object-fit:contain;" />
+    </div>
+    {% endif %}
+
+    <p class="eyebrow">Indian Fine Jewellery</p>
+    <h1>{{ site.heroTitle or "Heritage Crafted for Generations" }}</h1>
+    <p class="lede">
+      {{ site.heroSubtitle or "Bridal chokers, temple haar, polki heirlooms, and everyday gold designed in Mumbai." }}
+    </p>
+
+    <!-- Hero Call to Action Buttons -->
+    <div class="hero-actions">
+      <a class="btn gold" href="{{ url_for('home') }}#collections">
+        {{ site.heroCta or "Browse Collections" }}
+      </a>
+      <a class="btn ghost" href="{{ url_for('shop') }}">
+        All Pieces &rarr;
+      </a>
+    </div>
+  </div>
+
+  <!-- Hero Featured Image -->
+  <div class="hero-img">
+    <img src="{{ site.heroImage or '/static/favicon.svg' }}" alt="Ashapura Jewels Hero Showcase" />
+  </div>
+</section>
+
+<!-- ==========================================================================
+     2. COLLECTIONS SECTION
+     Displays the categories of jewellery available in the store.
+     ========================================================================== -->
+<section class="section" id="collections">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">Our Collections</p>
+      <h2>Every Form of Fine Jewellery</h2>
+    </div>
+    <p>
+      Indian forms first — mangalsutra, maang tikka, nath, payal, hathphool, temple gold — alongside contemporary everyday rings, chains, and bangles.
+    </p>
+  </div>
+
+  <!-- Category Grid -->
+  <div class="cat-grid">
+    {% for s in sections %}
+    <a class="cat-tile" href="{{ url_for('shop', cat=s.id) }}">
+      <div class="cat-thumb">
+        <img src="{{ s.image or '/static/favicon.svg' }}" alt="{{ s.name }}" />
+      </div>
+      <span>{{ s.name }}</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- ==========================================================================
+     3. CURATED EDIT (FEATURED PIECES)
+     Curated highlight pieces selected in the admin catalogue.
+     ========================================================================== -->
+<section class="section section-tight">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">Curated Edit</p>
+      <h2>{{ site.featuredTitle or "Signature Pieces" }}</h2>
+    </div>
+    <p>
+      {{ site.featuredSubtitle or "Handcrafted heirlooms designed with 22K hallmarked gold, uncut polki diamonds, and heritage gemstones." }}
+    </p>
+  </div>
+
+  <!-- Featured Products Grid -->
+  <div class="grid">
+    {% for product in featured %}
+      {% include "_card.html" %}
+    {% else %}
+      <p class="muted">No featured pieces selected yet. You can feature pieces from the Admin Catalogue.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- ==========================================================================
+     4. ABOUT THE HOUSE (SPLIT STORY & STATS SECTION)
+     Overview of heritage, craftsmanship, and founding milestones.
+     ========================================================================== -->
+<section class="section section-tight">
+  <div class="split">
+    <img src="{{ site.aboutImage or '/static/favicon.svg' }}" alt="Ashapura Jewels Atelier Story" />
+    <div>
+      <p class="eyebrow">The Atelier</p>
+      <h2>{{ site.aboutTitle or "A Legacy of Craftsmanship" }}</h2>
+      <p class="muted">
+        {{ site.aboutText or "For over three decades, our master karigars have created bespoke jewellery rooted in Indian traditions and timeless elegance." }}
+      </p>
+
+      <!-- Key Stats Counters -->
+      <div class="stats">
+        <div class="stat">
+          <b>{{ site.aboutStat1Value or "1987" }}</b>
+          <span>{{ site.aboutStat1Label or "Founded" }}</span>
+        </div>
+        <div class="stat">
+          <b>{{ site.aboutStat2Value or "22K" }}</b>
+          <span>{{ site.aboutStat2Label or "Hallmarked Gold" }}</span>
+        </div>
+        <div class="stat">
+          <b>{{ site.aboutStat3Value or "100%" }}</b>
+          <span>{{ site.aboutStat3Label or "Handcrafted" }}</span>
+        </div>
+      </div>
+
+      <!-- Learn More Link -->
+      <div class="hero-actions" style="margin-top:28px;">
+        <a class="btn ghost" href="{{ url_for('about') }}">Read Our Full Story &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

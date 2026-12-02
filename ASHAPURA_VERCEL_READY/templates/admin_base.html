@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- ====================================================================
+         ATELIER DESK - ADMIN BASE TEMPLATE (admin_base.html)
+         Master shell for all admin views (Dashboard, Orders, Catalogue, Settings).
+         ==================================================================== -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <meta name="theme-color" content="#161616" />
+    <title>{% block title %}Admin Panel{% endblock %} · {{ site.storeName or "Ashapura Jewels" }}</title>
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+    <!-- Separated CSS Stylesheets -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}" />
+
+    <!-- Embedded Guaranteed Offline & Deployment CSS (Self-Contained) -->
+    <style>
+      {% include 'style.css' %}
+      {% include 'responsive.css' %}
+    </style>
+
+    <!-- Dynamic Theme Accent Color -->
+    <style>
+      :root {
+        --gold: {{ site.accent or '#b68a3a' }};
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ==================================================================
+         1. MOBILE TOP APP BAR (Visible on smartphones & tablets)
+         ================================================================== -->
+    <header class="admin-mobile-bar">
+      <button class="admin-hamburger" id="admin-menu-toggle" aria-label="Open Navigation Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="bar-title">
+        Ashapura<span>Admin</span>
+      </div>
+      <a href="{{ url_for('home') }}" class="admin-quick-store" title="Go to customer shop">View Store ↗</a>
+    </header>
+
+    <!-- Overlay backdrop for mobile navigation drawer -->
+    <div class="admin-backdrop" id="admin-backdrop"></div>
+
+    <div class="admin-shell">
+      <!-- ================================================================
+           2. ADMIN SIDEBAR (Fixed on desktop, slide-out drawer on mobile)
+           ================================================================ -->
+      <aside class="admin-sidebar" id="admin-sidebar">
+        <!-- Sidebar Brand Header -->
+        <div class="admin-sidebar-header">
+          <div class="admin-sidebar-brand">
+            Ashapura
+            <span>Atelier Desk · Admin</span>
+          </div>
+          <button class="admin-sidebar-close" id="admin-sidebar-close" aria-label="Close menu">&times;</button>
+        </div>
+
+        <!-- Admin Navigation Links -->
+        <nav class="admin-nav">
+          <a
+            href="{{ url_for('admin_home') }}"
+            class="admin-nav-item {% if request.endpoint == 'admin_home' %}active{% endif %}"
+          >
+            <span class="admin-nav-icon">📊</span>
+            <span>Overview</span>
+          </a>
+
+          <a
+            href="{{ url_for('admin_orders') }}"
+            class="admin-nav-item {% if request.endpoint in ['admin_orders', 'admin_order_detail'] %}active{% endif %}"
+          >
+            <span class="admin-nav-icon">📦</span>
+            <span>Orders</span>
+          </a>
+
+          <a
+            href="{{ url_for('admin_payment_verification') }}"
+            class="admin-nav-item {% if request.endpoint == 'admin_payment_verification' %}active{% endif %}"
+          >
+            <span class="admin-nav-icon">🛡️</span>
+            <span>Advance Payments</span>
+            {% if pending_payment_count and pending_payment_count > 0 %}
+              <span class="badge pending" style="margin-left:auto;font-size:10px;padding:2px 7px;">{{ pending_payment_count }}</span>
+            {% endif %}
+          </a>
+
+          <a
+            href="{{ url_for('admin_products') }}"
+            class="admin-nav-item {% if 'product' in (request.endpoint or '') %}active{% endif %}"
+          >
+            <span class="admin-nav-icon">💎</span>
+            <span>Catalogue</span>
+          </a>
+
+          <a
+            href="{{ url_for('admin_site') }}"
+            class="admin-nav-item {% if request.endpoint == 'admin_site' and not request.path.endswith('#credentials') %}active{% endif %}"
+          >
+            <span class="admin-nav-icon">✏️</span>
+            <span>Edit Website</span>
+          </a>
+
+          <a
+            href="{{ url_for('admin_password_page') }}"
+            class="admin-nav-item {% if request.endpoint in ['admin_password_page', 'admin_password'] %}active{% endif %}"
+          >
+            <span class="admin-nav-icon">🔒</span>
+            <span>Change password</span>
+          </a>
+        </nav>
+
+        <!-- Sidebar Footer Actions -->
+        <div class="admin-sidebar-footer">
+          <!-- Direct connection back to customer website -->
+          <a href="{{ url_for('home') }}" class="admin-nav-item store-link-btn" title="Open the customer-facing website">
+            <span class="admin-nav-icon">🛍️</span>
+            <span>View Live Store ↗</span>
+          </a>
+
+          <a href="{{ url_for('admin_logout') }}" class="admin-nav-item" title="Sign out of Atelier Desk">
+            <span class="admin-nav-icon">🚪</span>
+            <span>Sign Out</span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- ================================================================
+           3. MAIN ADMIN CONTENT CONTAINER
+           ================================================================ -->
+      <main class="admin-main">
+        <!-- Flash Feedback Messages -->
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <div class="admin-flash-box">
+              {% for m in messages %}
+                <div class="admin-flash">
+                  <span>{{ m }}</span>
+                  <button class="admin-flash-close" onclick="this.parentElement.remove();">&times;</button>
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        <!-- Content Block for Dashboard, Orders, Catalogue, Settings -->
+        {% block admin %}{% endblock %}
+      </main>
+    </div>
+
+    <!-- Admin JavaScript -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  </body>
+</html>

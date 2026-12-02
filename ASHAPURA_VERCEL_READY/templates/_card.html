@@ -1,0 +1,27 @@
+<!-- ==========================================================================
+     COMPONENT: PRODUCT CARD (_card.html)
+     Reusable card component included in home.html and shop.html grids.
+     ========================================================================== -->
+<a class="card" href="{{ url_for('product_page', pid=product.id) }}">
+  <!-- Product Thumbnail Image -->
+  <div class="thumb">
+    <img src="{{ product.image or '/static/favicon.svg' }}" alt="{{ product.name }}" loading="lazy" />
+  </div>
+
+  <!-- Product Metadata -->
+  <div class="meta">
+    <!-- Category Pill -->
+    <p class="pill">{{ cat_name(product.category) }}</p>
+
+    <!-- Product Title -->
+    <h3>{{ product.name }}</h3>
+
+    <!-- Product Price & Compare Price -->
+    <div class="price">
+      <strong>{{ inr(product.price) }}</strong>
+      {% if product.comparePrice and product.comparePrice > product.price %}
+        <span class="compare">{{ inr(product.comparePrice) }}</span>
+      {% endif %}
+    </div>
+  </div>
+</a>
